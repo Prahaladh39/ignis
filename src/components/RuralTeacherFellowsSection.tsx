@@ -68,45 +68,36 @@ export default function RuralTeacherFellowsSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-16 lg:mb-20">
           {/* Card 1: Reach & Collaboration */}
           <div className="flex flex-col p-7 lg:p-8 rounded-2xl bg-white border border-[#E8E2D7] shadow-xs hover:shadow-md hover:border-[#A21246]/30 transition-all duration-300 hover:-translate-y-1">
-            <div className="w-12 h-12 rounded-xl bg-[#A21246]/10 text-[#A21246] flex items-center justify-center mb-6 flex-shrink-0">
-              <School className="w-6 h-6" />
-            </div>
             <div className="space-y-3 flex-1 flex flex-col">
               <h3 className="text-xl font-serif font-semibold text-[#04315D]">
                 Collaborative Grassroots Reach
               </h3>
               <p className="text-[#556987] text-sm sm:text-[15px] leading-relaxed flex-1">
-                The teacher fellowship program is implemented in collaboration with CSR funds and NGOs. Ignis has so far worked with over <strong className="text-[#04315D] font-semibold">88 government schools</strong> reaching about <strong className="text-[#04315D] font-semibold">26,000 students</strong> across <strong className="text-[#04315D] font-semibold">Telangana, Andhra Pradesh, Karnataka, and Maharashtra</strong>.
+                The teacher fellowship programme is implemented in collaboration with CSR funds and NGOs. Ignis has worked with over <strong className="text-[#04315D] font-semibold">88 government schools</strong> reaching about <strong className="text-[#04315D] font-semibold">26,000 children</strong> across <strong className="text-[#04315D] font-semibold">Telangana, Andhra Pradesh, Karnataka, and Maharashtra</strong>.
               </p>
             </div>
           </div>
 
           {/* Card 2: Pilot & Community Grounding */}
           <div className="flex flex-col p-7 lg:p-8 rounded-2xl bg-white border border-[#E8E2D7] shadow-xs hover:shadow-md hover:border-[#04315D]/30 transition-all duration-300 hover:-translate-y-1">
-            <div className="w-12 h-12 rounded-xl bg-[#04315D]/10 text-[#04315D] flex items-center justify-center mb-6 flex-shrink-0">
-              <MapPin className="w-6 h-6" />
-            </div>
             <div className="space-y-3 flex-1 flex flex-col">
               <h3 className="text-xl font-serif font-semibold text-[#04315D]">
                 Local Fellowship & Capacity Building
               </h3>
               <p className="text-[#556987] text-sm sm:text-[15px] leading-relaxed flex-1">
-                Our pilot program was implemented in the rural mandals of Khammam District, Telangana. Ignis recruits and trains teacher aspirants directly from the community, providing a 1-year fellowship in developing areas and a 2-year tenure in remote regions needing deep foundational scaffolding.
+                Our pilot programme was implemented in the rural mandals of Khammam District, Telangana. Ignis recruits and trains teacher aspirants directly from the community, providing a 1-year fellowship in developing areas and a 2-year tenure in remote regions needing deep foundational scaffolding.
               </p>
             </div>
           </div>
 
           {/* Card 3: Contextual Learning Material */}
           <div className="flex flex-col p-7 lg:p-8 rounded-2xl bg-white border border-[#E8E2D7] shadow-xs hover:shadow-md hover:border-[#2D6A4F]/30 transition-all duration-300 hover:-translate-y-1">
-            <div className="w-12 h-12 rounded-xl bg-[#2D6A4F]/10 text-[#2D6A4F] flex items-center justify-center mb-6 flex-shrink-0">
-              <BookOpen className="w-6 h-6" />
-            </div>
             <div className="space-y-3 flex-1 flex flex-col">
               <h3 className="text-xl font-serif font-semibold text-[#04315D]">
                 Contextual Learning & Lab Curricula
               </h3>
               <p className="text-[#556987] text-sm sm:text-[15px] leading-relaxed flex-1">
-                While the Rural Teacher Fellows Program primarily uses course material prepared for the English and Life Skills Lab, in remote areas and unique cultural contexts, we develop culturally appropriate complementary learning material.
+                While the Rural Teacher Fellows Programme primarily uses course material prepared for the English and Life Skills Lab, in remote areas and unique cultural contexts, we develop culturally appropriate complementary learning material.
               </p>
             </div>
           </div>
@@ -124,7 +115,7 @@ export default function RuralTeacherFellowsSection() {
               Fellowship in Action
             </h3>
             <p className="text-sm sm:text-base text-[#556987] mt-2">
-              Witness firsthand classroom experiences, teacher testimonials, and community feedback.
+              Explore classroom experiences, teacher testimonials, and community feedback.
             </p>
           </div>
 

@@ -25,7 +25,7 @@ export default function ResearchCapacitySection() {
       badgeColor: "bg-[#A21246]/10 text-[#A21246]",
       bulletColor: "text-[#A21246]",
       items: [
-        "Develop learning program based on the findings",
+        "Develop learning programme based on the findings",
         "Pilot and modify the model",
       ],
     },
@@ -37,7 +37,7 @@ export default function ResearchCapacitySection() {
       items: [
         "Recruit trainers, train of trainers",
         "Continuous monitoring",
-        "Pre- and post-program assessments",
+        "Pre- and post-programme assessments",
       ],
     },
   ];
@@ -69,31 +69,24 @@ export default function ResearchCapacitySection() {
 
             {/* Paragraph 1 */}
             <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed mb-4">
-              Ignis is fuelled by its best-in-class research which develops curriculum that is both age and culturally appropriate for the target beneficiaries. Ignis has supported English and Life Skills curriculum development for various organizations and foundations that work with vulnerable communities across India. The work involved studying the language skills of the students, mapping their exposure to English, mapping their cultural background, building a corpus of words appropriate for the developmental milestones and putting together a curriculum based on these findings.
+              Ignis builds curriculum through field-based research so content is both age- and culturally appropriate for the target communities. Ignis has supported English and Life Skills curriculum development for various organisations and foundations working with vulnerable communities across India—studying children&apos;s language exposure, mapping their cultural background, building a vocabulary corpus for developmental milestones, and creating a curriculum based on these findings.
             </p>
 
             {/* Paragraph 2 */}
             <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed mb-8">
-              We also support organizations in developing educational support programs appropriate for their mission, suitable for the cultural contexts that they operate in. This involves skills survey, field-based research, curriculum development, training and capacity building, continual monitoring and implementation support.
+              We also support organisations in developing educational support programmes appropriate for their mission and suited to the cultural contexts in which they operate. This involves skills surveys, field-based research, curriculum development, training and capacity building, continual monitoring, and implementation support.
             </p>
 
             {/* 3 Process Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-              {steps.map((step) => {
-                const IconComponent = step.icon;
-                return (
+              {steps.map((step) => (
                   <div
                     key={step.title}
                     className="p-5 rounded-2xl bg-[#F8F5EF] border border-[#E8E2D7] hover:border-[#A21246]/30 transition-all duration-300 hover:shadow-sm flex flex-col"
                   >
-                    <div className="flex items-center gap-2.5 mb-3">
-                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${step.badgeColor}`}>
-                        <IconComponent className="w-4 h-4" />
-                      </div>
-                      <h3 className="font-serif font-semibold text-[#04315D] text-base">
-                        {step.title}
-                      </h3>
-                    </div>
+                    <h3 className="font-serif font-semibold text-[#04315D] text-base mb-3">
+                      {step.title}
+                    </h3>
 
                     <ul className="space-y-2 text-xs sm:text-[13px] text-[#556987] flex-1">
                       {step.items.map((item, idx) => (
@@ -104,8 +97,7 @@ export default function ResearchCapacitySection() {
                       ))}
                     </ul>
                   </div>
-                );
-              })}
+              ))}
             </div>
           </div>
 

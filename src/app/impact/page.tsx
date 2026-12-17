@@ -2,24 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import {
-  Compass,
-  Lightbulb,
-  Send,
-  BarChart3,
-  TrendingUp,
-  Users,
-  Activity,
-  GraduationCap,
-  Sparkles,
-  ArrowRight,
-  HeartHandshake,
-  Leaf,
-  Briefcase,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, Scale, Leaf, Briefcase, GraduationCap, Compass, Info } from "lucide-react";
 
 interface CounterProps {
   from?: number;
@@ -30,906 +16,1228 @@ interface CounterProps {
 }
 
 function CounterUpNumber({
-  from = 0,
   to,
   prefix = "",
   suffix = "",
-  duration = 2000,
 }: CounterProps) {
-  const [val, setVal] = useState(from);
-  const ref = useRef<HTMLSpanElement>(null);
-  const animatedRef = useRef(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !animatedRef.current) {
-          animatedRef.current = true;
-          const start = performance.now();
-
-          const frame = (now: number) => {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            // Ease-out expo
-            const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-            const current = Math.floor(from + ease * (to - from));
-            setVal(current);
-
-            if (progress < 1) {
-              requestAnimationFrame(frame);
-            } else {
-              setVal(to);
-            }
-          };
-
-          requestAnimationFrame(frame);
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [from, to, duration]);
-
   return (
-    <span ref={ref} className="tabular-nums">
+    <span className="tabular-nums whitespace-nowrap">
       {prefix}
-      {val.toLocaleString()}
+      {to.toLocaleString()}
       {suffix}
     </span>
   );
 }
 
-interface RangeCounterProps {
-  startTo: number;
-  endTo: number;
-  suffix?: string;
-  duration?: number;
-}
+type CycleStep = {
+  num: string;
+  title: string;
+  description: string;
+  accent: "navy" | "crimson";
+};
 
-function RangeCounterUp({
-  startTo,
-  endTo,
-  suffix = "",
-  duration = 2000,
-}: RangeCounterProps) {
-  const [valStart, setValStart] = useState(0);
-  const [valEnd, setValEnd] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const animatedRef = useRef(false);
+const CYCLE_STEPS: CycleStep[] = [
+  {
+    num: "01",
+    title: "Understand",
+    description: "Study learner needs and contexts.",
+    accent: "navy",
+  },
+  {
+    num: "02",
+    title: "Design",
+    description: "Develop relevant programmes and learning experiences.",
+    accent: "crimson",
+  },
+  {
+    num: "03",
+    title: "Deliver",
+    description: "Implement programmes through educators and partners.",
+    accent: "navy",
+  },
+  {
+    num: "04",
+    title: "Measure",
+    description: "Track participation and learning outcomes.",
+    accent: "crimson",
+  },
+  {
+    num: "05",
+    title: "Improve",
+    description: "Use evidence and feedback to improve programmes.",
+    accent: "navy",
+  },
+];
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !animatedRef.current) {
-          animatedRef.current = true;
-          const start = performance.now();
-
-          const frame = (now: number) => {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-            setValStart(Math.floor(ease * startTo));
-            setValEnd(Math.floor(ease * endTo));
-
-            if (progress < 1) {
-              requestAnimationFrame(frame);
-            } else {
-              setValStart(startTo);
-              setValEnd(endTo);
-            }
-          };
-
-          requestAnimationFrame(frame);
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [startTo, endTo, duration]);
-
-  return (
-    <span ref={ref} className="tabular-nums">
-      {valStart}–{valEnd}
-      {suffix}
-    </span>
-  );
+function CycleAnimatedIcon({ num }: { num: string }) {
+  switch (num) {
+    case "01":
+      return (
+        <svg viewBox="0 0 44 44" className="w-9 h-9" aria-hidden="true">
+          <circle cx="22" cy="22" r="16" fill="none" stroke="#04315D" strokeWidth="1.8" strokeOpacity="0.22" />
+          <circle cx="22" cy="22" r="11" fill="none" stroke="#04315D" strokeWidth="1.5" strokeDasharray="3 3" className="animate-spin" style={{ transformOrigin: "22px 22px", animationDuration: "14s" }} />
+          <polygon points="22,11 25,22 22,25 19,22" fill="#A21246">
+            <animateTransform attributeName="transform" type="rotate" values="-18 22 22; 18 22 22; -18 22 22" dur="3.6s" repeatCount="indefinite" />
+          </polygon>
+          <polygon points="22,33 25,22 22,19 19,22" fill="#04315D" fillOpacity="0.45">
+            <animateTransform attributeName="transform" type="rotate" values="-18 22 22; 18 22 22; -18 22 22" dur="3.6s" repeatCount="indefinite" />
+          </polygon>
+          <circle cx="22" cy="22" r="2.2" fill="#FFFFFF" stroke="#04315D" strokeWidth="1.4" />
+        </svg>
+      );
+    case "02":
+      return (
+        <svg viewBox="0 0 44 44" className="w-9 h-9" aria-hidden="true">
+          <circle cx="22" cy="19" r="11" fill="#A21246" fillOpacity="0.12">
+            <animate attributeName="r" values="9;13;9" dur="2.6s" repeatCount="indefinite" />
+            <animate attributeName="fill-opacity" values="0.2;0.05;0.2" dur="2.6s" repeatCount="indefinite" />
+          </circle>
+          <path d="M22 10a8 8 0 0 0-5 14.2c.7.6 1.2 1.5 1.3 2.5h7.4c.1-1 .6-1.9 1.3-2.5A8 8 0 0 0 22 10z" fill="none" stroke="#A21246" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M18.5 30h7M19.5 33.5h5" stroke="#04315D" strokeWidth="2" strokeLinecap="round" />
+          <g stroke="#A21246" strokeWidth="1.8" strokeLinecap="round">
+            <line x1="22" y1="4" x2="22" y2="6.5">
+              <animate attributeName="opacity" values="0.3;1;0.3" dur="1.8s" repeatCount="indefinite" />
+            </line>
+            <line x1="33" y1="8" x2="31.2" y2="9.8">
+              <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite" />
+            </line>
+            <line x1="11" y1="8" x2="12.8" y2="9.8">
+              <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite" />
+            </line>
+          </g>
+        </svg>
+      );
+    case "03":
+      return (
+        <svg viewBox="0 0 44 44" className="w-9 h-9" aria-hidden="true">
+          <path d="M7 33 Q15 26 22 24" fill="none" stroke="#A21246" strokeWidth="1.6" strokeDasharray="3 3" className="animate-dash-flow" />
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="-1.5,1.5; 2,-2; -1.5,1.5" dur="2.8s" repeatCount="indefinite" />
+            <path d="M35 9 L12 19 L20.5 22.5 L24 31 Z" fill="#04315D" fillOpacity="0.12" stroke="#04315D" strokeWidth="2" strokeLinejoin="round" />
+            <line x1="35" y1="9" x2="20.5" y2="22.5" stroke="#A21246" strokeWidth="1.8" strokeLinecap="round" />
+          </g>
+        </svg>
+      );
+    case "04":
+      return (
+        <svg viewBox="0 0 44 44" className="w-9 h-9" aria-hidden="true">
+          <line x1="8" y1="34" x2="36" y2="34" stroke="#04315D" strokeWidth="2" strokeLinecap="round" />
+          <rect x="11" y="21" width="5" height="13" rx="1.5" fill="#04315D" fillOpacity="0.7" className="animate-bar-1" />
+          <rect x="19.5" y="13" width="5" height="21" rx="1.5" fill="#A21246" className="animate-bar-2" />
+          <rect x="28" y="17" width="5" height="17" rx="1.5" fill="#04315D" className="animate-bar-3" />
+          <circle cx="22" cy="9" r="2.2" fill="#A21246" className="animate-float-dot" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 44 44" className="w-9 h-9" aria-hidden="true">
+          <path d="M8 31 L17 22 L24 26 L35 12" fill="none" stroke="#04315D" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M28 12 H35 V19" fill="none" stroke="#A21246" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="35" cy="12" r="3" fill="#A21246">
+            <animate attributeName="r" values="2.5;4.5;2.5" dur="2.2s" repeatCount="indefinite" />
+            <animate attributeName="fill-opacity" values="1;0.4;1" dur="2.2s" repeatCount="indefinite" />
+          </circle>
+        </svg>
+      );
+  }
 }
 
 export default function ImpactPage() {
+  const journeyRef = useRef<HTMLDivElement>(null);
+  const [journeyProgress, setJourneyProgress] = useState(0.2);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateProgress = () => {
+      const el = journeyRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const start = vh * 0.72;
+      const total = rect.height + vh * 0.25;
+      const raw = (start - rect.top) / total;
+      const clamped = Math.max(0.08, Math.min(1, raw));
+      setJourneyProgress(clamped);
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateProgress);
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   return (
     <main className="min-h-screen bg-[#F8F5EF] flex flex-col text-[#2D3748]">
-      {/* Navigation */}
+      <style jsx>{`
+        @keyframes dashFlow {
+          to {
+            stroke-dashoffset: -48;
+          }
+        }
+        @keyframes barPulse {
+          0%, 100% {
+            transform: scaleY(0.72);
+            opacity: 0.75;
+          }
+          50% {
+            transform: scaleY(1);
+            opacity: 1;
+          }
+        }
+        @keyframes gaugeSweep {
+          0% {
+            stroke-dashoffset: 110;
+          }
+          50% {
+            stroke-dashoffset: 24;
+          }
+          100% {
+            stroke-dashoffset: 110;
+          }
+        }
+        @keyframes floatDot {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-4px);
+          }
+        }
+        .animate-dash-flow {
+          animation: dashFlow 2.4s linear infinite;
+        }
+        .animate-gauge-sweep {
+          animation: gaugeSweep 4s ease-in-out infinite;
+        }
+        .animate-bar-1 {
+          transform-origin: bottom;
+          animation: barPulse 2.2s ease-in-out infinite 0s;
+        }
+        .animate-bar-2 {
+          transform-origin: bottom;
+          animation: barPulse 2.2s ease-in-out infinite 0.25s;
+        }
+        .animate-bar-3 {
+          transform-origin: bottom;
+          animation: barPulse 2.2s ease-in-out infinite 0.5s;
+        }
+        .animate-bar-4 {
+          transform-origin: bottom;
+          animation: barPulse 2.2s ease-in-out infinite 0.75s;
+        }
+        .animate-float-dot {
+          animation: floatDot 3s ease-in-out infinite;
+        }
+      `}</style>
+
       <Navbar />
 
-      {/* SECTION 01 — IMPACT AT SCALE */}
-      <section id="impact-at-scale" className="scroll-mt-20 lg:scroll-mt-24 relative w-full py-8 sm:py-10 lg:py-12 overflow-hidden">
-        {/* Subtle radial ambient gradients for an editorial feel */}
-        <div className="absolute top-0 right-10 w-96 h-96 bg-[#FAF7F2] rounded-full blur-3xl opacity-80 pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-80 h-80 bg-[#A21246]/5 rounded-full blur-3xl opacity-40 pointer-events-none" />
+      {/* ============================================================== */}
+      {/* SECTION 01 — INVESTOR IMPACT & UNIT ECONOMICS DASHBOARD HERO   */}
+      {/* ============================================================== */}
+      <section
+        id="impact-at-scale"
+        className="scroll-mt-20 relative w-full bg-gradient-to-b from-white via-white to-[#FAF8F5] border-b border-[#E8E2D7] py-8 sm:py-12 lg:py-14 overflow-hidden"
+      >
+        {/* Subtle Crimson & Navy Ambient Glows */}
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#A21246]/[0.05] rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-[#04315D]/[0.05] rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16">
-          
-          {/* Section Marker Tag */}
-          <div className="flex items-center gap-2.5 mb-5 sm:mb-6">
-            <span className="w-8 h-[2px] bg-[#A21246]" aria-hidden="true" />
-            <span className="text-[12px] sm:text-[13px] font-mono font-bold tracking-[0.18em] uppercase text-[#A21246]">
-              01 — IMPACT AT SCALE
-            </span>
-          </div>
-
-          {/* 2-Column Split: Editorial Narrative on Left | Metric Pillar Cards on Right */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            
-            {/* LEFT COLUMN (Span 6): Narrative */}
-            <div className="lg:col-span-6 flex flex-col justify-start">
-              {/* Main Headline */}
-              <h1 className="font-serif text-[34px] sm:text-[44px] lg:text-[50px] leading-[1.12] tracking-[-0.025em] text-[#04315D] font-normal mb-5">
-                Learning at scale. <br className="hidden sm:inline" />
-                <span className="italic font-serif text-[#A21246]">Impact that compounds.</span>
-              </h1>
-
-              {/* Lead Paragraph */}
-              <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed mb-3.5">
-                Ignis is building a scalable learning ecosystem that enables large numbers of learners to access sustained, meaningful learning experiences.
-              </p>
-
-              {/* Supporting Evidence Paragraph */}
-              <div className="relative pl-4 sm:pl-5 border-l-2 border-[#A21246]/40 py-0.5">
-                <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed">
-                  With $450,000 in investment Ignis has reached 604,000+ learners—404,000+ directly and more than 200,000+ through partner organisations.
-                </p>
-              </div>
-            </div>
-
-            {/* RIGHT COLUMN (Span 6): Structured Metric Display (No hover effects, animated Counter-Up) */}
-            <div className="lg:col-span-6 flex flex-col gap-3 max-w-[480px] w-full lg:ml-auto">
-              
-              {/* Card 1: 604K+ Learners reached */}
-              <div className="bg-white border border-[#E8E2D7] rounded-2xl p-4 sm:p-4.5 shadow-2xs flex flex-col justify-between">
-                <div className="flex items-baseline justify-between mb-1">
-                  <div className="font-serif text-[30px] sm:text-[34px] font-bold tracking-tight leading-none text-[#A21246]">
-                    <CounterUpNumber to={604} suffix="K+" duration={1800} />
-                  </div>
-                  <span className="text-[10px] font-mono text-[#94A3B8] font-semibold tracking-wider uppercase">
-                    01
-                  </span>
-                </div>
-                <div className="text-[14px] sm:text-[14.5px] font-medium text-[#04315D] leading-snug mb-2">
-                  Learners reached
-                </div>
-                <div className="w-full h-1 bg-[#F1EBE1] rounded-full overflow-hidden">
-                  <div className="h-full bg-[#A21246] w-14" />
-                </div>
-              </div>
-
-              {/* Card 2: 80–120 Hours of learning per learner, per year */}
-              <div className="bg-white border border-[#E8E2D7] rounded-2xl p-4 sm:p-4.5 shadow-2xs flex flex-col justify-between">
-                <div className="flex items-baseline justify-between mb-1">
-                  <div className="font-serif text-[30px] sm:text-[34px] font-bold tracking-tight leading-none text-[#04315D]">
-                    <RangeCounterUp startTo={80} endTo={120} duration={1800} />
-                  </div>
-                  <span className="text-[10px] font-mono text-[#94A3B8] font-semibold tracking-wider uppercase">
-                    02
-                  </span>
-                </div>
-                <div className="text-[14px] sm:text-[14.5px] font-medium text-[#04315D] leading-snug mb-2">
-                  Hours of learning per learner, per year
-                </div>
-                <div className="w-full h-1 bg-[#F1EBE1] rounded-full overflow-hidden">
-                  <div className="h-full bg-[#04315D] w-14" />
-                </div>
-              </div>
-
-              {/* Card 3: 48–72M Estimated annual learner-hours */}
-              <div className="bg-white border border-[#E8E2D7] rounded-2xl p-4 sm:p-4.5 shadow-2xs flex flex-col justify-between">
-                <div className="flex items-baseline justify-between mb-1">
-                  <div className="font-serif text-[30px] sm:text-[34px] font-bold tracking-tight leading-none text-[#107C68]">
-                    <RangeCounterUp startTo={48} endTo={72} suffix="M" duration={1800} />
-                  </div>
-                  <span className="text-[10px] font-mono text-[#94A3B8] font-semibold tracking-wider uppercase">
-                    03
-                  </span>
-                </div>
-                <div className="text-[14px] sm:text-[14.5px] font-medium text-[#04315D] leading-snug mb-2">
-                  Estimated annual learner-hours
-                </div>
-                <div className="w-full h-1 bg-[#F1EBE1] rounded-full overflow-hidden">
-                  <div className="h-full bg-[#107C68] w-14" />
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ============================================================== */}
-      {/* SECTION 02 — HOW IMPACT IS CREATED                             */}
-      {/* 5-Step Continuous Learning Cycle with Responsive Photo Background */}
-      {/* ============================================================== */}
-      <section id="how-impact-is-created" className="scroll-mt-20 lg:scroll-mt-24 relative w-full border-t border-[#E8E2D7] py-12 sm:py-16 lg:py-20 overflow-hidden">
-        {/* Responsive Background Image Container */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/how_impact_created_bg.jpg"
-            alt="Smiling school students gesturing thumbs-up"
-            fill
-            sizes="100vw"
-            className="object-cover object-center sm:object-[center_22%]"
-            priority
-          />
-          {/* Subtle light dark scrim so the students and their smiles are clearly and brightly visible */}
-          <div className="absolute inset-0 bg-black/25 sm:bg-gradient-to-t sm:from-black/45 sm:via-black/15 sm:to-black/30" />
-        </div>
-
-        <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16">
-          
-          {/* Section Marker */}
-          <div className="flex items-center gap-2.5 mb-4 sm:mb-5">
-            <span className="w-8 h-[2px] bg-white" aria-hidden="true" />
-            <span className="text-[12px] sm:text-[13px] font-mono font-bold tracking-[0.18em] uppercase text-white drop-shadow-sm">
-              02 — HOW IMPACT IS CREATED
-            </span>
-          </div>
-
-          {/* Section Heading & Subtitle in elegant backdrop */}
-          <div className="max-w-3xl mb-6 sm:mb-10 bg-white/65 hover:bg-white/80 backdrop-blur-md p-4 sm:p-6 rounded-2xl border border-white/60 shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition-colors">
-            <h2 className="font-serif text-[26px] sm:text-[36px] lg:text-[42px] leading-[1.15] tracking-[-0.02em] text-[#04315D] font-normal mb-2">
-              How Impact Is Created
-            </h2>
-            <p className="text-[14px] sm:text-[16px] text-[#334155] leading-relaxed">
-              Our model is built around a continuous learning cycle.
-            </p>
-          </div>
-
-          {/* The 5 Continuous Cycle Steps in Floating Frosted Glass Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-4 lg:gap-5 mb-6 sm:mb-10">
-            
-            {/* Step 1: Understand */}
-            <div className="bg-white/45 hover:bg-white/70 backdrop-blur-md border border-white/60 hover:border-white rounded-xl sm:rounded-2xl p-3 sm:p-5 lg:p-6 flex flex-col justify-between shadow-[0_6px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.14)] hover:-translate-y-1 transition-all duration-300">
-              <div>
-                <div className="flex items-center justify-between mb-2.5 sm:mb-4">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#04315D]/15 text-[#04315D] flex items-center justify-center border border-[#04315D]/25">
-                    <Compass className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </div>
-                  <span className="text-[10px] sm:text-[11px] font-mono text-[#04315D] font-bold tracking-widest uppercase bg-white/70 px-1.5 sm:px-2 py-0.5 rounded-md border border-white/80">
-                    01
-                  </span>
-                </div>
-                <h3 className="font-serif text-[17px] sm:text-[21px] lg:text-[23px] font-bold text-[#04315D] mb-1 sm:mb-2 leading-snug">
-                  Understand
-                </h3>
-                <p className="text-[12px] sm:text-[14px] text-[#1E293B] leading-snug sm:leading-relaxed font-medium">
-                  We study learners, their contexts, needs and aspirations.
-                </p>
-              </div>
-              <div className="w-full h-1 bg-white/60 rounded-full overflow-hidden mt-3 sm:mt-5">
-                <div className="h-full bg-[#04315D] w-8 sm:w-12" />
-              </div>
-            </div>
-
-            {/* Step 2: Design */}
-            <div className="bg-white/45 hover:bg-white/70 backdrop-blur-md border border-white/60 hover:border-white rounded-xl sm:rounded-2xl p-3 sm:p-5 lg:p-6 flex flex-col justify-between shadow-[0_6px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.14)] hover:-translate-y-1 transition-all duration-300">
-              <div>
-                <div className="flex items-center justify-between mb-2.5 sm:mb-4">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#A21246]/15 text-[#A21246] flex items-center justify-center border border-[#A21246]/25">
-                    <Lightbulb className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </div>
-                  <span className="text-[10px] sm:text-[11px] font-mono text-[#A21246] font-bold tracking-widest uppercase bg-white/70 px-1.5 sm:px-2 py-0.5 rounded-md border border-white/80">
-                    02
-                  </span>
-                </div>
-                <h3 className="font-serif text-[17px] sm:text-[21px] lg:text-[23px] font-bold text-[#04315D] mb-1 sm:mb-2 leading-snug">
-                  Design
-                </h3>
-                <p className="text-[12px] sm:text-[14px] text-[#1E293B] leading-snug sm:leading-relaxed font-medium">
-                  Research informs relevant learning experiences, products and programmes.
-                </p>
-              </div>
-              <div className="w-full h-1 bg-white/60 rounded-full overflow-hidden mt-3 sm:mt-5">
-                <div className="h-full bg-[#A21246] w-8 sm:w-12" />
-              </div>
-            </div>
-
-            {/* Step 3: Deliver */}
-            <div className="bg-white/45 hover:bg-white/70 backdrop-blur-md border border-white/60 hover:border-white rounded-xl sm:rounded-2xl p-3 sm:p-5 lg:p-6 flex flex-col justify-between shadow-[0_6px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.14)] hover:-translate-y-1 transition-all duration-300">
-              <div>
-                <div className="flex items-center justify-between mb-2.5 sm:mb-4">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#107C68]/15 text-[#107C68] flex items-center justify-center border border-[#107C68]/25">
-                    <Send className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </div>
-                  <span className="text-[10px] sm:text-[11px] font-mono text-[#107C68] font-bold tracking-widest uppercase bg-white/70 px-1.5 sm:px-2 py-0.5 rounded-md border border-white/80">
-                    03
-                  </span>
-                </div>
-                <h3 className="font-serif text-[17px] sm:text-[21px] lg:text-[23px] font-bold text-[#04315D] mb-1 sm:mb-2 leading-snug">
-                  Deliver
-                </h3>
-                <p className="text-[12px] sm:text-[14px] text-[#1E293B] leading-snug sm:leading-relaxed font-medium">
-                  Educators, technology and partner organisations bring these experiences to learners.
-                </p>
-              </div>
-              <div className="w-full h-1 bg-white/60 rounded-full overflow-hidden mt-3 sm:mt-5">
-                <div className="h-full bg-[#107C68] w-8 sm:w-12" />
-              </div>
-            </div>
-
-            {/* Step 4: Measure */}
-            <div className="bg-white/45 hover:bg-white/70 backdrop-blur-md border border-white/60 hover:border-white rounded-xl sm:rounded-2xl p-3 sm:p-5 lg:p-6 flex flex-col justify-between shadow-[0_6px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.14)] hover:-translate-y-1 transition-all duration-300">
-              <div>
-                <div className="flex items-center justify-between mb-2.5 sm:mb-4">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#0284C7]/15 text-[#0284C7] flex items-center justify-center border border-[#0284C7]/25">
-                    <BarChart3 className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </div>
-                  <span className="text-[10px] sm:text-[11px] font-mono text-[#0284C7] font-bold tracking-widest uppercase bg-white/70 px-1.5 sm:px-2 py-0.5 rounded-md border border-white/80">
-                    04
-                  </span>
-                </div>
-                <h3 className="font-serif text-[17px] sm:text-[21px] lg:text-[23px] font-bold text-[#04315D] mb-1 sm:mb-2 leading-snug">
-                  Measure
-                </h3>
-                <p className="text-[12px] sm:text-[14px] text-[#1E293B] leading-snug sm:leading-relaxed font-medium">
-                  We track participation, engagement and relevant learning indicators.
-                </p>
-              </div>
-              <div className="w-full h-1 bg-white/60 rounded-full overflow-hidden mt-3 sm:mt-5">
-                <div className="h-full bg-[#0284C7] w-8 sm:w-12" />
-              </div>
-            </div>
-
-            {/* Step 5: Improve */}
-            <div className="col-span-2 sm:col-span-1 lg:col-span-1 bg-white/45 hover:bg-white/70 backdrop-blur-md border border-white/60 hover:border-white rounded-xl sm:rounded-2xl p-3 sm:p-5 lg:p-6 flex flex-col justify-between shadow-[0_6px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.14)] hover:-translate-y-1 transition-all duration-300">
-              <div>
-                <div className="flex items-center justify-between mb-2.5 sm:mb-4">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[#AF1B49]/15 text-[#AF1B49] flex items-center justify-center border border-[#AF1B49]/25">
-                    <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </div>
-                  <span className="text-[10px] sm:text-[11px] font-mono text-[#AF1B49] font-bold tracking-widest uppercase bg-white/70 px-1.5 sm:px-2 py-0.5 rounded-md border border-white/80">
-                    05
-                  </span>
-                </div>
-                <h3 className="font-serif text-[17px] sm:text-[21px] lg:text-[23px] font-bold text-[#04315D] mb-1 sm:mb-2 leading-snug">
-                  Improve
-                </h3>
-                <p className="text-[12px] sm:text-[14px] text-[#1E293B] leading-snug sm:leading-relaxed font-medium">
-                  Evidence and feedback inform the next generation of our programmes and products.
-                </p>
-              </div>
-              <div className="w-full h-1 bg-white/60 rounded-full overflow-hidden mt-3 sm:mt-5">
-                <div className="h-full bg-[#AF1B49] w-8 sm:w-12" />
-              </div>
-            </div>
-
-          </div>
-
-          {/* Section Summary Box */}
-          <div className="bg-white/60 hover:bg-white/75 backdrop-blur-md border border-white/60 rounded-xl sm:rounded-2xl p-3.5 sm:p-5 shadow-[0_4px_20px_rgba(0,0,0,0.05)] max-w-2xl transition-colors">
-            <p className="text-[13px] sm:text-[15px] text-[#04315D] font-medium leading-relaxed">
-              The result is a model designed to learn while it scales.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      {/* ============================================================== */}
-      {/* SECTION 03 — FROM REACH TO OUTCOMES                            */}
-      {/* ============================================================== */}
-      <section id="reach-to-outcomes" className="scroll-mt-20 lg:scroll-mt-24 py-8 sm:py-10 lg:py-12 bg-white border-t border-[#E8E2D7]">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16">
-          
-          {/* Section Eyebrow */}
-          <div className="flex items-center gap-2.5 mb-5 sm:mb-6">
-            <span className="w-8 h-[2px] bg-[#A21246]" aria-hidden="true" />
-            <span className="text-[12px] sm:text-[13px] font-mono font-bold tracking-[0.18em] uppercase text-[#A21246]">
-              03 — FROM REACH TO OUTCOMES
-            </span>
-          </div>
-
-          {/* Section Header & Narrative */}
+          {/* Headline (Upright in one colour, line-height >= 1.3) */}
           <div className="max-w-3xl mb-8 sm:mb-10">
-            <h2 className="font-serif text-[30px] sm:text-[38px] lg:text-[42px] font-bold text-[#04315D] tracking-tight leading-[1.12] mb-3">
-              Counting Learners Is Not Enough
-            </h2>
-            <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed mb-3">
-              Reach tells us who we serve. Engagement tells us how deeply they participate. Real outcomes tell us how learning transforms lives, livelihoods, and communities.
-            </p>
-            <p className="text-sm sm:text-[15px] text-[#04315D] font-medium leading-relaxed">
-              Our outcome measurement framework evaluates sustainable transformation across five key pillars:
-            </p>
+            <h1 className="font-serif text-[34px] sm:text-[44px] lg:text-[52px] leading-[1.3] tracking-[-0.025em] text-[#04315D] font-normal">
+              604,000+ children reached. 54 million learner-hours a year.
+            </h1>
           </div>
 
-          {/* 5 Impact Outcome Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            
-            {/* Pillar 1: Gender Equity */}
-            <div className="group relative bg-white border border-[#E8E2D7] hover:border-[#E879F9]/50 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#A21246] via-[#D946EF] to-[#EC4899]" />
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-[#FDF2F8] border border-[#FBCFE8] text-[#A21246] flex items-center justify-center shadow-xs group-hover:scale-110 transition-transform duration-200">
-                    <HeartHandshake className="w-6 h-6 text-[#A21246]" />
-                  </div>
-                  <span className="text-[11px] font-mono font-bold tracking-wider text-[#A21246] bg-[#FDF2F8] px-2.5 py-1 rounded-full border border-[#FCE7F3]">
-                    OUTCOME 01
+          {/* Dashboard Grid: Scale Headlines (Left) + Cost Efficiency Figures (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 mb-7 items-stretch">
+            {/* LEFT: 3 Animated Headline Scale Cards */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {/* Card 1: Total Reach (604K+) with Animated Network Ripple SVG */}
+              <div className="group relative bg-white border border-[#E8E2D7] hover:border-[#A21246]/45 rounded-2xl p-5 sm:p-5.5 flex flex-col justify-between shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#A21246] to-[#D92D65]" />
+
+                <div className="flex items-start justify-between gap-2 mb-3">
+                  <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#A21246]">
+                    Total Reach
                   </span>
+
+                  {/* Animated Ripple Network SVG */}
+                  <svg
+                    viewBox="0 0 48 48"
+                    className="w-11 h-11 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      cx="24"
+                      cy="24"
+                      r="18"
+                      fill="none"
+                      stroke="#A21246"
+                      strokeWidth="1.2"
+                      strokeOpacity="0.2"
+                      strokeDasharray="3 3"
+                      className="animate-spin"
+                      style={{ transformOrigin: "24px 24px", animationDuration: "18s" }}
+                    />
+                    <circle
+                      cx="24"
+                      cy="24"
+                      r="12"
+                      fill="#A21246"
+                      fillOpacity="0.1"
+                    >
+                      <animate
+                        attributeName="r"
+                        values="9;15;9"
+                        dur="2.8s"
+                        repeatCount="indefinite"
+                      />
+                      <animate
+                        attributeName="fill-opacity"
+                        values="0.22;0.04;0.22"
+                        dur="2.8s"
+                        repeatCount="indefinite"
+                      />
+                    </circle>
+                    <circle cx="24" cy="24" r="4.5" fill="#A21246" />
+                    <circle cx="11" cy="14" r="2.2" fill="#04315D" className="animate-float-dot" />
+                    <circle cx="37" cy="16" r="2.2" fill="#04315D" className="animate-float-dot" />
+                    <circle cx="35" cy="35" r="2.2" fill="#A21246" className="animate-float-dot" />
+                  </svg>
                 </div>
 
-                <div className="text-[11px] font-mono font-bold tracking-widest text-[#A21246] uppercase mb-1.5">
-                  EQUITY &amp; INCLUSION
+                <div>
+                  <div className="font-serif text-[40px] sm:text-[38px] xl:text-[42px] font-bold tracking-tight leading-none text-[#04315D] mb-2 whitespace-nowrap">
+                    <CounterUpNumber to={604} suffix="K+" />
+                  </div>
+                  <p className="text-[13px] font-medium text-[#556987] leading-snug">
+                    Children reached across India
+                  </p>
                 </div>
-                <h3 className="font-serif text-[21px] sm:text-[23px] font-bold text-[#04315D] mb-3 leading-snug group-hover:text-[#A21246] transition-colors">
-                  Gender Equity
-                </h3>
-                <p className="text-sm sm:text-[14.5px] text-[#556987] leading-relaxed mb-4">
-                  Dismantling classroom biases and building equal voice, confidence, and participation for adolescent girls. Learners challenge gender stereotypes through participatory dialogue, collaborative leadership, and peer community projects.
-                </p>
+
+                <div className="w-full h-1.5 bg-[#F1EBE1] rounded-full overflow-hidden mt-4">
+                  <div className="h-full bg-gradient-to-r from-[#A21246] to-[#04315D] w-3/4 group-hover:w-full transition-all duration-500 rounded-full" />
+                </div>
               </div>
 
-              <div className="pt-4 border-t border-[#F1EBE1] flex items-center justify-between text-xs font-semibold text-[#A21246]">
-                <span>Voice &bull; Safety &bull; Leadership</span>
-                <span className="w-2 h-2 rounded-full bg-[#A21246]" />
+              {/* Card 2: Learning Depth (90 hours) with Animated Circular Gauge SVG */}
+              <div className="group relative bg-white border border-[#E8E2D7] hover:border-[#04315D]/45 rounded-2xl p-5 sm:p-5.5 flex flex-col justify-between shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-1 bg-[#04315D]" />
+
+                <div className="flex items-start justify-between gap-2 mb-3">
+                  <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#04315D]">
+                    Learning Depth
+                  </span>
+
+                  {/* Animated Circular Progress Arc SVG */}
+                  <svg
+                    viewBox="0 0 48 48"
+                    className="w-11 h-11 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      cx="24"
+                      cy="24"
+                      r="17"
+                      fill="none"
+                      stroke="#E8E2D7"
+                      strokeWidth="3.5"
+                    />
+                    <circle
+                      cx="24"
+                      cy="24"
+                      r="17"
+                      fill="none"
+                      stroke="#04315D"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                      strokeDasharray="107"
+                      className="animate-gauge-sweep"
+                      transform="rotate(-90 24 24)"
+                    />
+                    <circle
+                      cx="24"
+                      cy="24"
+                      r="9"
+                      fill="none"
+                      stroke="#A21246"
+                      strokeWidth="2"
+                      strokeDasharray="3 4"
+                      className="animate-spin"
+                      style={{ transformOrigin: "24px 24px", animationDuration: "12s" }}
+                    />
+                    <circle cx="24" cy="24" r="3" fill="#A21246" />
+                  </svg>
+                </div>
+
+                <div>
+                  <div className="font-serif text-[38px] sm:text-[36px] xl:text-[38px] font-bold tracking-tight leading-none text-[#04315D] mb-2 whitespace-nowrap">
+                    <CounterUpNumber to={90} suffix=" hrs" />
+                  </div>
+                  <p className="text-[13px] font-medium text-[#556987] leading-snug">
+                    Hours per child, per year
+                  </p>
+                </div>
+
+                <div className="w-full h-1.5 bg-[#F1EBE1] rounded-full overflow-hidden mt-4">
+                  <div className="h-full bg-[#04315D] w-3/4 group-hover:w-full transition-all duration-500 rounded-full" />
+                </div>
+              </div>
+
+              {/* Card 3: Annual Exposure (About 54M on ONE line!) with Animated Rising Bars & Curve SVG */}
+              <div className="group relative bg-white border border-[#E8E2D7] hover:border-[#A21246]/45 rounded-2xl p-5 sm:p-5.5 flex flex-col justify-between shadow-xs hover:shadow-lg transition-all duration-300 overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#04315D] to-[#A21246]" />
+
+                <div className="flex items-start justify-between gap-2 mb-3">
+                  <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#A21246]">
+                    Annual Exposure
+                  </span>
+
+                  {/* Animated Compound Growth Bars SVG */}
+                  <svg
+                    viewBox="0 0 48 48"
+                    className="w-11 h-11 shrink-0"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="7"
+                      y="26"
+                      width="6"
+                      height="15"
+                      rx="2"
+                      fill="#04315D"
+                      fillOpacity="0.35"
+                      className="animate-bar-1"
+                    />
+                    <rect
+                      x="16"
+                      y="20"
+                      width="6"
+                      height="21"
+                      rx="2"
+                      fill="#04315D"
+                      fillOpacity="0.65"
+                      className="animate-bar-2"
+                    />
+                    <rect
+                      x="25"
+                      y="14"
+                      width="6"
+                      height="27"
+                      rx="2"
+                      fill="#A21246"
+                      fillOpacity="0.75"
+                      className="animate-bar-3"
+                    />
+                    <rect
+                      x="34"
+                      y="8"
+                      width="6"
+                      height="33"
+                      rx="2"
+                      fill="#A21246"
+                      className="animate-bar-4"
+                    />
+                    <path
+                      d="M8 22 L19 16 L28 11 L38 5"
+                      fill="none"
+                      stroke="#04315D"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeDasharray="4 3"
+                      className="animate-dash-flow"
+                    />
+                  </svg>
+                </div>
+
+                <div>
+                  <div className="font-serif text-[38px] sm:text-[34px] xl:text-[38px] font-bold tracking-tight leading-none text-[#A21246] mb-2 whitespace-nowrap">
+                    <CounterUpNumber to={54} suffix="M" />
+                  </div>
+                  <p className="text-[13px] font-medium text-[#556987] leading-snug">
+                    About 54 million annual learner-hours
+                  </p>
+                </div>
+
+                <div className="w-full h-1.5 bg-[#F1EBE1] rounded-full overflow-hidden mt-4">
+                  <div className="h-full bg-gradient-to-r from-[#A21246] to-[#04315D] w-4/5 group-hover:w-full transition-all duration-500 rounded-full" />
+                </div>
               </div>
             </div>
 
-            {/* Pillar 2: Environmental Sustainability */}
-            <div className="group relative bg-white border border-[#E8E2D7] hover:border-[#10B981]/50 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#059669] via-[#10B981] to-[#34D399]" />
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-[#059669] flex items-center justify-center shadow-xs group-hover:scale-110 transition-transform duration-200">
-                    <Leaf className="w-6 h-6 text-[#059669]" />
-                  </div>
-                  <span className="text-[11px] font-mono font-bold tracking-wider text-[#059669] bg-[#ECFDF5] px-2.5 py-1 rounded-full border border-[#D1FAE5]">
-                    OUTCOME 02
-                  </span>
-                </div>
+            {/* RIGHT: Cost & Capital Efficiency Dark Navy Showcase Card */}
+            <div className="lg:col-span-5 relative bg-gradient-to-br from-[#04315D] via-[#063A6E] to-[#032445] text-white rounded-2xl p-5 sm:p-6 shadow-xl overflow-hidden flex flex-col justify-between">
+              {/* Subtle Crimson Glow Accent inside Dark Card */}
+              <div className="absolute -top-12 -right-12 w-40 h-40 bg-[#A21246]/30 rounded-full blur-2xl pointer-events-none" />
 
-                <div className="text-[11px] font-mono font-bold tracking-widest text-[#059669] uppercase mb-1.5">
-                  PLANET &amp; CLIMATE CITIZENSHIP
-                </div>
-                <h3 className="font-serif text-[21px] sm:text-[23px] font-bold text-[#04315D] mb-3 leading-snug group-hover:text-[#059669] transition-colors">
-                  Environmental Sustainability
-                </h3>
-                <p className="text-sm sm:text-[14.5px] text-[#556987] leading-relaxed mb-4">
-                  Translating ecological science into local action. Students conduct environmental audits, investigate biodiversity and water resources, and design sustainable community waste management and conservation initiatives.
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-[#F1EBE1] flex items-center justify-between text-xs font-semibold text-[#059669]">
-                <span>Climate Literacy &bull; Local Action</span>
-                <span className="w-2 h-2 rounded-full bg-[#059669]" />
-              </div>
-            </div>
-
-            {/* Pillar 3: Employment */}
-            <div className="group relative bg-white border border-[#E8E2D7] hover:border-[#2563EB]/50 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#60A5FA]" />
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] flex items-center justify-center shadow-xs group-hover:scale-110 transition-transform duration-200">
-                    <Briefcase className="w-6 h-6 text-[#1D4ED8]" />
-                  </div>
-                  <span className="text-[11px] font-mono font-bold tracking-wider text-[#1D4ED8] bg-[#EFF6FF] px-2.5 py-1 rounded-full border border-[#DBEAFE]">
-                    OUTCOME 03
-                  </span>
-                </div>
-
-                <div className="text-[11px] font-mono font-bold tracking-widest text-[#1D4ED8] uppercase mb-1.5">
-                  WORKFORCE READINESS
-                </div>
-                <h3 className="font-serif text-[21px] sm:text-[23px] font-bold text-[#04315D] mb-3 leading-snug group-hover:text-[#1D4ED8] transition-colors">
-                  Employment
-                </h3>
-                <p className="text-sm sm:text-[14.5px] text-[#556987] leading-relaxed mb-4">
-                  Equipping youth with practical English communication, workplace critical thinking, collaborative problem-solving, and professional digital fluency required for formal employment and sustainable micro-entrepreneurship.
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-[#F1EBE1] flex items-center justify-between text-xs font-semibold text-[#1D4ED8]">
-                <span>21st Century Skills &bull; Livelihoods</span>
-                <span className="w-2 h-2 rounded-full bg-[#1D4ED8]" />
-              </div>
-            </div>
-
-            {/* Pillar 4: Enrollment in Higher Education */}
-            <div className="group relative bg-white border border-[#E8E2D7] hover:border-[#D97706]/50 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#B45309] via-[#D97706] to-[#FBBF24]" />
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-[#B45309] flex items-center justify-center shadow-xs group-hover:scale-110 transition-transform duration-200">
-                    <GraduationCap className="w-6 h-6 text-[#B45309]" />
-                  </div>
-                  <span className="text-[11px] font-mono font-bold tracking-wider text-[#B45309] bg-[#FFFBEB] px-2.5 py-1 rounded-full border border-[#FEF3C7]">
-                    OUTCOME 04
-                  </span>
-                </div>
-
-                <div className="text-[11px] font-mono font-bold tracking-widest text-[#B45309] uppercase mb-1.5">
-                  ACADEMIC PERSISTENCE
-                </div>
-                <h3 className="font-serif text-[21px] sm:text-[23px] font-bold text-[#04315D] mb-3 leading-snug group-hover:text-[#B45309] transition-colors">
-                  Enrollment in Higher Education
-                </h3>
-                <p className="text-sm sm:text-[14.5px] text-[#556987] leading-relaxed mb-4">
-                  Increasing school retention, secondary graduation rates, and college transition among first-generation learners. Building academic self-efficacy and aspiration pathways to universities, polytechnics, and vocational diplomas.
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-[#F1EBE1] flex items-center justify-between text-xs font-semibold text-[#B45309]">
-                <span>Retention &bull; College Transitions</span>
-                <span className="w-2 h-2 rounded-full bg-[#B45309]" />
-              </div>
-            </div>
-
-            {/* Pillar 5: Agency */}
-            <div className="group relative bg-white border border-[#E8E2D7] hover:border-[#7C3AED]/50 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden md:col-span-2 lg:col-span-2">
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#6D28D9] via-[#7C3AED] to-[#A78BFA]" />
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE] text-[#6D28D9] flex items-center justify-center shadow-xs group-hover:scale-110 transition-transform duration-200">
-                    <Zap className="w-6 h-6 text-[#6D28D9]" />
-                  </div>
-                  <span className="text-[11px] font-mono font-bold tracking-wider text-[#6D28D9] bg-[#F5F3FF] px-2.5 py-1 rounded-full border border-[#EDE9FE]">
-                    OUTCOME 05 &bull; CORE FOUNDATION
-                  </span>
-                </div>
-
-                <div className="text-[11px] font-mono font-bold tracking-widest text-[#6D28D9] uppercase mb-1.5">
-                  AUTONOMY &amp; SELF-DETERMINATION
-                </div>
-                <h3 className="font-serif text-[21px] sm:text-[24px] font-bold text-[#04315D] mb-3 leading-snug group-hover:text-[#6D28D9] transition-colors">
-                  Agency
-                </h3>
-                <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed mb-4 max-w-2xl">
-                  The foundational catalyst of all Ignis initiatives: nurturing young people's capacity to set goals, ask critical questions, exercise self-advocacy, and make informed choices for their families, health, and communities.
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-[#F1EBE1] flex items-center justify-between text-xs font-semibold text-[#6D28D9]">
-                <span>Critical Thinking &bull; Self-Advocacy &bull; Civic Action</span>
-                <span className="w-2 h-2 rounded-full bg-[#6D28D9]" />
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ============================================================== */}
-      {/* SECTION 04 — REACH × DEPTH                                     */}
-      {/* Left: Blended Image | Right: Managed Editorial Content         */}
-      {/* ============================================================== */}
-      <section id="reach-depth" className="scroll-mt-20 lg:scroll-mt-24 relative w-full bg-[#F2EDE2]/60 border-t border-[#E8E2D7] py-8 sm:py-10 lg:py-12 overflow-hidden">
-        {/* Soft background light blooms */}
-        <div className="absolute top-1/4 left-0 w-96 h-96 bg-[#FAF7F2] rounded-full blur-3xl opacity-70 pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-[#04315D]/5 rounded-full blur-3xl opacity-40 pointer-events-none" />
-
-        <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16">
-          
-          {/* Section Marker */}
-          <div className="flex items-center gap-2.5 mb-5 sm:mb-6">
-            <span className="w-8 h-[2px] bg-[#04315D]" aria-hidden="true" />
-            <span className="text-[12px] sm:text-[13px] font-mono font-bold tracking-[0.18em] uppercase text-[#04315D]">
-              04 — REACH × DEPTH
-            </span>
-          </div>
-
-          {/* 2-Column Balanced Editorial Structure: Cards on Left | Narrative on Right */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            
-            {/* LEFT COLUMN (Span 6): Depth & Reach Metric Cards */}
-            <div className="lg:col-span-6 flex flex-col gap-3.5 sm:gap-4">
-              
-              {/* Highlight Callout: 80–120 hours per learner, per year */}
-              <div className="bg-white border border-[#E8E2D7] rounded-2xl p-5 sm:p-5.5 shadow-xs">
-                <span className="text-[10.5px] font-mono uppercase tracking-wider text-[#A21246] font-bold block mb-1.5">
-                  Learning Depth
+              <div className="relative z-10 flex items-center justify-between border-b border-white/15 pb-3 mb-4">
+                <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#FBCFE8] font-bold">
+                  Investor Unit Economics
                 </span>
-                <p className="text-[16px] sm:text-[17.5px] text-[#04315D] font-medium leading-[1.4] mb-3">
-                  Our programmes typically provide <span className="font-bold text-[#A21246] font-serif text-[22px] sm:text-[24px]">80–120 hours</span> of learning activities per learner each year.
-                </p>
-                <div className="w-full h-1 bg-[#F1EBE1] rounded-full overflow-hidden">
-                  <div className="h-full bg-[#A21246] w-20" />
-                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono bg-[#A21246] text-white px-2.5 py-0.5 rounded-full font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
+                  High Efficiency
+                </span>
               </div>
 
-              {/* Annual Exposure Box */}
-              <div className="bg-white border border-[#E8E2D7] rounded-2xl p-5 sm:p-5.5 shadow-xs">
-                <p className="text-[11px] font-mono uppercase tracking-wider text-[#64748B] mb-1.5 font-semibold">
-                  Across 604,000+ learners, this represents an estimated:
-                </p>
-                <div className="font-serif text-[36px] sm:text-[42px] font-bold text-[#04315D] tracking-tight leading-none mb-1.5">
-                  48–72 million
-                </div>
-                <p className="text-[14px] sm:text-[15px] text-[#475569] leading-snug">
-                  Learner-hours of annual learning exposure
-                </p>
-              </div>
-
-              {/* Our Reach Breakdown Card */}
-              <div className="bg-white border border-[#E8E2D7] rounded-2xl p-5 sm:p-5.5 shadow-xs">
-                <div className="text-[10.5px] font-mono uppercase tracking-wider text-[#107C68] font-bold mb-3">
-                  Our reach
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E8E2D7]">
-                  <div className="flex flex-col">
-                    <span className="font-serif text-[28px] sm:text-[32px] font-bold text-[#04315D] leading-none mb-1">
-                      404K+
-                    </span>
-                    <span className="text-[13.5px] text-[#475569] leading-snug">
-                      Learners reached directly
-                    </span>
-                  </div>
-                  <div className="flex flex-col pt-3 sm:pt-0 sm:pl-5">
-                    <span className="font-serif text-[28px] sm:text-[32px] font-bold text-[#107C68] leading-none mb-1">
-                      200K+
-                    </span>
-                    <span className="text-[13.5px] text-[#475569] leading-snug">
-                      Learners reached through partner organisations
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-            {/* RIGHT COLUMN (Span 6): Core Narrative & Philosophy */}
-            <div className="lg:col-span-6 flex flex-col justify-start">
-              
-              {/* Main Section Headline */}
-              <h2 className="font-serif text-[30px] sm:text-[38px] lg:text-[42px] leading-[1.15] tracking-[-0.02em] text-[#04315D] font-normal mb-4">
-                We measure more than the number of learners reached.
-              </h2>
-
-              {/* Sub-paragraph */}
-              <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed mb-4">
-                Impact is not only about how many people experience a programme. It is also about the depth of that experience.
-              </p>
-
-              {/* Narrative on Direct Engagement and Partnerships */}
-              <div className="bg-white border-l-3 border-[#04315D] border-y border-r border-[#E8E2D7] rounded-r-2xl p-4 sm:p-4.5 shadow-2xs mb-4">
-                <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed">
-                  This combination of direct engagement and partnerships allows Ignis to reach large populations while continuously learning from the communities we serve.
-                </p>
-              </div>
-
-              {/* Footnote / Basis Note */}
-              <p className="text-[11.5px] sm:text-[12.5px] text-[#718096] leading-relaxed font-mono border-t border-[#E8E2D7] pt-3">
-                Learner-hour estimates are based on 604,000+ learners and an estimated 80–120 hours of annual learning activities per learner.
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* ============================================================== */}
-      {/* SECTION 05 — CAPITAL EFFICIENCY                                 */}
-      {/* Left: Text from Document | Right: Blended Classroom Image       */}
-      {/* ============================================================== */}
-      <section id="capital-efficiency" className="scroll-mt-20 lg:scroll-mt-24 relative w-full bg-[#F8F5EF] border-t border-[#E8E2D7] py-8 sm:py-10 lg:py-12 overflow-hidden">
-        {/* Subtle radial ambient gradients */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#FAF7F2] rounded-full blur-3xl opacity-70 pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-80 h-80 bg-[#A21246]/5 rounded-full blur-3xl opacity-40 pointer-events-none" />
-
-        <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16">
-          
-          {/* Section Marker */}
-          <div className="flex items-center gap-2.5 mb-6 sm:mb-8">
-            <span className="w-8 h-[2px] bg-[#A21246]" aria-hidden="true" />
-            <span className="text-[12px] sm:text-[13px] font-mono font-bold tracking-[0.18em] uppercase text-[#A21246]">
-              05 — CAPITAL EFFICIENCY
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
-            {/* LEFT COLUMN (Span 6): Text from Document */}
-            <div className="lg:col-span-6 flex flex-col justify-start">
-              
-              {/* Main Headline */}
-              <h2 className="font-serif text-[34px] sm:text-[44px] lg:text-[48px] leading-[1.15] tracking-[-0.02em] text-[#04315D] font-normal mb-6">
-                Turning Investment Into Learning at Scale
-              </h2>
-
-              {/* Lead Paragraph */}
-              <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed mb-4">
-                The $450,000 raised by Ignis has supported the capabilities needed to design, deliver and scale learning—including research, people, technology, learning resources and partnerships.
-              </p>
-
-              {/* Secondary Lead */}
-              <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed mb-6">
-                The relationship between our investment and aggregate reach provides a simple view of capital efficiency.
-              </p>
-
-              {/* Highlighted Capital Efficiency Metric Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-6">
-                
-                {/* Metric 1: ~$0.75 (Highlighted) */}
-                <div className="bg-white border-2 border-[#A21246] rounded-2xl p-5 sm:p-6 shadow-sm">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#A21246] font-bold block mb-1.5">
-                    Efficiency Metric
+              <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+                <div className="flex flex-col justify-between border-b sm:border-b-0 sm:border-r border-white/15 pb-4 sm:pb-0 sm:pr-3">
+                  <span className="text-xs font-mono uppercase tracking-wider text-white/75 font-semibold">
+                    Cost / Learner
                   </span>
-                  <div className="font-serif text-[38px] sm:text-[44px] font-bold text-[#A21246] leading-none mb-2">
+                  <div className="font-serif text-[38px] sm:text-[36px] font-bold leading-none text-white my-2 whitespace-nowrap">
                     ~$0.75
                   </div>
-                  <p className="text-[14px] sm:text-[15px] text-[#04315D] font-medium leading-snug">
-                    Capital raised per learner reached
+                  <p className="text-[12.5px] sm:text-[12px] text-white/80 leading-snug">
+                    Capital raised per child
                   </p>
                 </div>
 
-                {/* Metric 2: <1¢ */}
-                <div className="bg-white border border-[#E8E2D7] rounded-2xl p-5 sm:p-6 shadow-2xs">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#64748B] font-semibold block mb-1.5">
-                    Unit Economics
+                <div className="flex flex-col justify-between border-b sm:border-b-0 sm:border-r border-white/15 pb-4 sm:pb-0 sm:pr-3">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#FBCFE8] font-semibold">
+                    Cost / Session Hr
                   </span>
-                  <div className="font-serif text-[38px] sm:text-[44px] font-bold text-[#04315D] leading-none mb-2">
+                  <div className="font-serif text-[38px] sm:text-[36px] font-bold leading-none text-white my-2 whitespace-nowrap">
                     &lt;1¢
                   </div>
-                  <p className="text-[14px] sm:text-[15px] text-[#475569] leading-snug">
-                    Capital raised per learner-hour
+                  <p className="text-[12.5px] sm:text-[12px] text-white/80 leading-snug">
+                    Per learner-hour delivered
                   </p>
                 </div>
 
+                <div className="flex flex-col justify-between">
+                  <span className="text-xs font-mono uppercase tracking-wider text-white/75 font-semibold">
+                    Total Capital
+                  </span>
+                  <div className="font-serif text-[38px] sm:text-[36px] font-bold leading-none text-white my-2 whitespace-nowrap">
+                    $450K
+                  </div>
+                  <p className="text-[12.5px] sm:text-[12px] text-white/80 leading-snug">
+                    Investment deployed
+                  </p>
+                </div>
               </div>
 
-              {/* Explanation Note */}
-              <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed mb-4">
-                These figures illustrate the scale of learning exposure associated with the capital raised.
-              </p>
-
-              {/* Disclaimer Footnote */}
-              <p className="text-[12px] sm:text-[13px] text-[#718096] leading-relaxed font-mono border-t border-[#E8E2D7] pt-3.5">
-                Capital-efficiency metrics are calculated using $450,000 of investment, 604,000+ learners and estimated annual learner-hours. They are not financial returns or a formal Social Return on Investment (SROI) calculation.
-              </p>
-
-            </div>
-
-            {/* RIGHT COLUMN (Span 6): Authentic Blended Classroom Image */}
-            <div className="lg:col-span-6 relative flex justify-center">
-              <div className="relative w-full max-w-[620px] rounded-3xl overflow-hidden shadow-lg border border-[#E8E2D7]/80 bg-white group">
-                
-                {/* Authentic Documentary Classroom Image - Full display without side cropping */}
-                <Image
-                  src="/images/capital_efficiency_ignis_students.jpg"
-                  alt="Young students proudly displaying handmade IGNIS learning letters"
-                  width={1024}
-                  height={576}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="w-full h-auto block transition-transform duration-700 group-hover:scale-101"
-                />
-
-                {/* Soft gradient blend overlays for harmony with canvas */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#04315D]/25 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-3xl pointer-events-none" />
+              {/* Animated Efficiency Flow Bar */}
+              <div className="relative z-10 mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-mono text-white/75">
+                <span>$450K Capital</span>
+                <svg viewBox="0 0 80 10" className="w-16 h-2.5 shrink-0" aria-hidden="true">
+                  <line
+                    x1="2"
+                    y1="5"
+                    x2="78"
+                    y2="5"
+                    stroke="#A21246"
+                    strokeWidth="2"
+                    strokeDasharray="5 4"
+                    className="animate-dash-flow"
+                  />
+                </svg>
+                <span className="text-[#FBCFE8] font-semibold">~54M Hrs/Yr</span>
               </div>
             </div>
-
           </div>
 
+          {/* One Short Explanation of How Ignis Gets There */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#FAF8F5] border-l-4 border-[#A21246] border-y border-r border-[#E8E2D7] rounded-r-2xl px-5 py-4 shadow-2xs">
+            <p className="text-base text-[#04315D] leading-relaxed font-medium max-w-[72ch]">
+              <strong className="text-[#A21246] font-semibold">How Ignis gets there:</strong>{" "}
+              By investing $450,000 into shared research, educator capacity, technology, and partner distribution networks, Ignis delivers 90 hours of sustained learning per student per year (about 54 million learner-hours annually) at under 1¢ per learner-hour.
+            </p>
+            <span className="text-xs font-mono text-[#475569] shrink-0">
+              *Based on 604K+ reach &amp; $450K capital raised
+            </span>
+          </div>
         </div>
       </section>
 
       {/* ============================================================== */}
-      {/* SECTION 06 — THE NEXT STAGE                                    */}
+      {/* SECTION 02 — REACH vs DEPTH (Immediately After Impact Stats)   */}
       {/* ============================================================== */}
-      <section id="next-stage" className="scroll-mt-20 lg:scroll-mt-24 py-8 sm:py-10 lg:py-12 bg-[#FAF6F0] border-b border-[#E8E2D7]">
+      <section
+        id="reach-depth"
+        className="scroll-mt-20 py-10 sm:py-14 bg-[#F8F5EF] border-b border-[#E8E2D7]"
+      >
         <div className="max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 className="font-serif text-[28px] sm:text-[36px] lg:text-[42px] leading-[1.15] tracking-[-0.02em] text-[#04315D] font-normal">
+                Reach vs Depth
+              </h2>
+            </div>
+            <p className="text-base text-[#475569] max-w-[60ch]">
+              We measure more than the number of learners reached—combining broad ecosystem scale with deep classroom engagement.
+            </p>
+          </div>
 
-            {/* LEFT COLUMN (Span 6): Narrative & Core Pillars */}
-            <div className="lg:col-span-6 flex flex-col justify-center">
-              
-              {/* Section Eyebrow */}
-              <div className="flex items-center gap-2.5 mb-5 sm:mb-6">
-                <span className="w-8 h-[2px] bg-[#A21246]" aria-hidden="true" />
-                <span className="text-[12px] sm:text-[13px] font-mono font-bold tracking-[0.18em] uppercase text-[#A21246]">
-                  06 — THE NEXT STAGE
-                </span>
+          {/* Two Contrasting Visual Blocks: REACH (Light/Crimson) vs DEPTH (Dark Navy) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            {/* BLOCK 1: REACH (Warm White & Crimson) */}
+            <div className="relative bg-white border border-[#E8E2D7] rounded-2xl p-6 sm:p-8 shadow-xs flex flex-col justify-between overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#A21246]" />
+
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-4 pt-1">
+                  <span className="text-xs font-mono uppercase tracking-[0.16em] font-bold text-[#A21246]">
+                    Reach
+                  </span>
+                  <span className="text-xs font-mono font-semibold text-[#A21246] bg-[#A21246]/10 px-3 py-1 rounded-full">
+                    604K+ Total Learners
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-[24px] sm:text-[28px] font-bold text-[#04315D] leading-snug mb-2">
+                  Learners reached directly and through partnerships
+                </h3>
+                <p className="text-base text-[#556987] leading-relaxed mb-6 max-w-[60ch]">
+                  Combining direct school delivery with NGO, CSR, and government partner networks lets Ignis reach large populations while staying grounded in real classrooms.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                  <div className="bg-[#FAF8F5] border border-[#E8E2D7] rounded-xl p-4">
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#A21246]">
+                        Direct Delivery
+                      </span>
+                      <span className="text-xs font-mono font-bold text-[#A21246]">67%</span>
+                    </div>
+                    <div className="font-serif text-[32px] font-bold text-[#04315D] leading-none mb-1.5">
+                      404K+
+                    </div>
+                    <p className="text-[13px] text-[#556987] leading-snug">
+                      Reached directly through Ignis-led school &amp; community programmes
+                    </p>
+                  </div>
+
+                  <div className="bg-[#FAF8F5] border border-[#E8E2D7] rounded-xl p-4">
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#04315D]">
+                        Partner Scale
+                      </span>
+                      <span className="text-xs font-mono font-bold text-[#04315D]">33%</span>
+                    </div>
+                    <div className="font-serif text-[32px] font-bold text-[#04315D] leading-none mb-1.5">
+                      200K+
+                    </div>
+                    <p className="text-[13px] text-[#556987] leading-snug">
+                      Reached through NGOs, CSR foundations &amp; government systems
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              {/* Headline */}
+              {/* Visual Split Proportion Bar */}
+              <div className="pt-4 border-t border-[#E8E2D7]">
+                <div className="flex items-center justify-between text-xs font-mono font-semibold text-[#556987] mb-2">
+                  <span>Direct Delivery (404K+)</span>
+                  <span>Partner Scale (200K+)</span>
+                </div>
+                <div className="w-full h-3 bg-[#F1EBE1] rounded-full overflow-hidden flex">
+                  <div className="h-full bg-[#A21246] w-[67%] transition-all duration-700" />
+                  <div className="h-full bg-[#04315D] w-[33%] transition-all duration-700" />
+                </div>
+              </div>
+            </div>
+
+            {/* BLOCK 2: DEPTH (Contrasting Deep Navy & Crimson Highlight) */}
+            <div className="relative bg-gradient-to-br from-[#04315D] via-[#063A6E] to-[#032445] text-white rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col justify-between overflow-hidden">
+              <div className="absolute -top-16 -right-16 w-48 h-48 bg-[#A21246]/30 rounded-full blur-3xl pointer-events-none" />
+
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <span className="text-xs font-mono uppercase tracking-[0.16em] font-bold text-[#FBCFE8]">
+                    Depth
+                  </span>
+                  <span className="text-xs font-mono font-semibold bg-[#A21246] text-white px-3 py-1 rounded-full">
+                    Sustained Intensity
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-[24px] sm:text-[28px] font-bold text-white leading-snug mb-2">
+                  Learning hours, engagement and programme intensity
+                </h3>
+                <p className="text-base text-white/80 leading-relaxed mb-6 max-w-[60ch]">
+                  Impact depends on sustained classroom time, participatory practice, and continuous teacher support across the school year.
+                </p>
+
+                {/* Highlighted Estimated Annual Learner-Hours */}
+                <div className="bg-white/10 border border-white/20 rounded-2xl p-5 mb-5 backdrop-blur-xs">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#FBCFE8] font-semibold block mb-1.5">
+                    Estimated Annual Learner-Hours
+                  </span>
+                  <div className="font-serif text-[36px] sm:text-[44px] font-bold text-white leading-none mb-2 whitespace-nowrap">
+                    48–72 Million
+                  </div>
+                  <p className="text-[13.5px] text-white/80 leading-snug">
+                    604,000+ learners × sustained annual engagement (90 hrs/yr average; ~54M verified baseline)
+                  </p>
+                </div>
+              </div>
+
+              <div className="relative z-10 bg-white/10 border-l-4 border-[#FBCFE8] rounded-r-xl px-4 py-3 text-sm sm:text-[14.5px] text-white/95 leading-snug">
+                <strong className="text-[#FBCFE8] font-semibold">Short-term outcomes:</strong>{" "}
+                confidence, communication skills, higher marks and better overall performance.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* SECTION 03 — HOW IMPACT IS CREATED (Animated Continuous Loop)  */}
+      {/* ============================================================== */}
+      <section
+        id="how-impact-is-created"
+        className="scroll-mt-20 relative w-full bg-white border-b border-[#E8E2D7] py-10 sm:py-14 overflow-hidden"
+      >
+        <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+            <div>
+              <h2 className="font-serif text-[28px] sm:text-[36px] lg:text-[42px] leading-[1.15] tracking-[-0.02em] text-[#04315D] font-normal">
+                How Impact Is Created
+              </h2>
+            </div>
+            <p className="text-sm sm:text-[15px] text-[#556987] max-w-md">
+              One unified operating loop designed to learn and improve while it scales.
+            </p>
+          </div>
+
+          {/* Vertical Winding S-Curve Serpentine Journey */}
+          <div ref={journeyRef} className="relative max-w-[1100px] mx-auto pt-4 pb-2">
+            {/* Desktop Winding S-Curve SVG Track + Scroll-Drawn Glowing Line */}
+            <svg
+              viewBox="0 0 1000 1000"
+              preserveAspectRatio="none"
+              className="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="serpentineGlowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#04315D" />
+                  <stop offset="50%" stopColor="#A21246" />
+                  <stop offset="100%" stopColor="#04315D" />
+                </linearGradient>
+                <filter id="serpentineGlow" x="-30%" y="-10%" width="160%" height="120%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              {/* Dashed Inactive Track */}
+              <path
+                d="M 440 20 L 440 100 C 440 200, 560 200, 560 300 C 560 400, 440 400, 440 500 C 440 600, 560 600, 560 700 C 560 800, 440 800, 440 900 L 440 980"
+                fill="none"
+                stroke="#CBD5E1"
+                strokeWidth="2.5"
+                strokeDasharray="7 7"
+                strokeLinecap="round"
+              />
+
+              {/* Smooth Scroll-Drawn Glowing Active Curve */}
+              <path
+                d="M 440 20 L 440 100 C 440 200, 560 200, 560 300 C 560 400, 440 400, 440 500 C 440 600, 560 600, 560 700 C 560 800, 440 800, 440 900 L 440 980"
+                fill="none"
+                stroke="url(#serpentineGlowGrad)"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                pathLength={1000}
+                strokeDasharray="1000"
+                strokeDashoffset={1000 * (1 - journeyProgress)}
+                filter="url(#serpentineGlow)"
+                style={{ transition: "stroke-dashoffset 120ms ease-out" }}
+              />
+            </svg>
+
+            {/* Desktop Glowing Circular Ring Nodes Positioned Along the S-Curve */}
+            <div className="hidden md:block absolute inset-0 pointer-events-none z-10" aria-hidden="true">
+              {[
+                { x: "44%", y: "10%", threshold: 0.08, accent: "navy" },
+                { x: "56%", y: "30%", threshold: 0.28, accent: "crimson" },
+                { x: "44%", y: "50%", threshold: 0.48, accent: "navy" },
+                { x: "56%", y: "70%", threshold: 0.68, accent: "crimson" },
+                { x: "44%", y: "90%", threshold: 0.86, accent: "navy" },
+              ].map((node, idx) => {
+                const isActive = journeyProgress >= node.threshold;
+                const isCrimson = node.accent === "crimson";
+                return (
+                  <div
+                    key={idx}
+                    style={{ left: node.x, top: node.y }}
+                    className="absolute -translate-x-1/2 -translate-y-1/2"
+                  >
+                    <div
+                      className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-500 border-2 ${
+                        isActive
+                          ? isCrimson
+                            ? "bg-white border-[#A21246] shadow-[0_0_20px_rgba(162,18,70,0.45)] scale-110"
+                            : "bg-white border-[#04315D] shadow-[0_0_20px_rgba(4,49,93,0.4)] scale-110"
+                          : "bg-[#FAF8F5] border-[#CBD5E1] scale-95 opacity-75"
+                      }`}
+                    >
+                      <span
+                        className={`w-3.5 h-3.5 rounded-full transition-colors duration-500 ${
+                          isActive
+                            ? isCrimson
+                              ? "bg-[#A21246]"
+                              : "bg-[#04315D]"
+                            : "bg-[#94A3B8]"
+                        }`}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Mobile Vertical Timeline Spine */}
+            <div
+              className="md:hidden absolute left-5 top-6 bottom-6 w-0.5 bg-[#CBD5E1]/70 pointer-events-none"
+              aria-hidden="true"
+            />
+            <div
+              className="md:hidden absolute left-5 top-6 w-0.5 bg-gradient-to-b from-[#04315D] via-[#A21246] to-[#04315D] pointer-events-none transition-all duration-150"
+              style={{ height: `${Math.round(journeyProgress * 92)}%` }}
+              aria-hidden="true"
+            />
+
+            {/* 5 Alternating Left/Right Journey Cards */}
+            <div className="relative z-10 flex flex-col gap-6 md:gap-12">
+              {CYCLE_STEPS.map((step, index) => {
+                const isCrimson = step.accent === "crimson";
+                const isRight = index % 2 === 1;
+                const threshold = 0.08 + index * 0.2;
+                const isActive = journeyProgress >= threshold;
+
+                return (
+                  <div
+                    key={step.num}
+                    className={`relative pl-12 md:pl-0 flex ${
+                      isRight ? "md:justify-end" : "md:justify-start"
+                    }`}
+                  >
+                    {/* Mobile Node Ring */}
+                    <div
+                      className={`md:hidden absolute left-5 top-7 -translate-x-1/2 w-7 h-7 rounded-full border-2 flex items-center justify-center bg-white transition-all duration-300 ${
+                        isActive
+                          ? isCrimson
+                            ? "border-[#A21246] shadow-[0_0_12px_rgba(162,18,70,0.4)]"
+                            : "border-[#04315D] shadow-[0_0_12px_rgba(4,49,93,0.35)]"
+                          : "border-[#CBD5E1]"
+                      }`}
+                    >
+                      <span
+                        className={`w-2.5 h-2.5 rounded-full ${
+                          isActive
+                            ? isCrimson
+                              ? "bg-[#A21246]"
+                              : "bg-[#04315D]"
+                            : "bg-[#94A3B8]"
+                        }`}
+                      />
+                    </div>
+
+                    {/* Step Card (Left on 01/03/05, Right on 02/04) */}
+                    <div
+                      className={`group relative w-full md:w-[39%] bg-white border rounded-2xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 shadow-xs hover:shadow-xl overflow-hidden ${
+                        isActive
+                          ? isCrimson
+                            ? "border-[#A21246]/35 shadow-md"
+                            : "border-[#04315D]/30 shadow-md"
+                          : "border-[#E8E2D7]"
+                      }`}
+                    >
+                      <div
+                        className={`absolute top-0 left-0 right-0 h-1 transition-all duration-300 ${
+                          isCrimson
+                            ? "bg-gradient-to-r from-[#A21246] to-[#D92D65]"
+                            : "bg-gradient-to-r from-[#04315D] to-[#1E5692]"
+                        }`}
+                      />
+
+                      <div className="flex items-center justify-between gap-3 mb-3 pt-1">
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className={`text-xs font-mono font-bold tracking-wider ${
+                              isCrimson ? "text-[#A21246]" : "text-[#04315D]"
+                            }`}
+                          >
+                            {step.num}
+                          </span>
+                          <span
+                            className={`text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                              isCrimson
+                                ? "bg-[#A21246]/[0.06] border-[#A21246]/20 text-[#A21246]"
+                                : "bg-[#04315D]/[0.06] border-[#04315D]/20 text-[#04315D]"
+                            }`}
+                          >
+                            Step {index + 1}
+                          </span>
+                        </div>
+
+                        <div
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-transform duration-300 group-hover:scale-105 ${
+                            isCrimson
+                              ? "bg-[#A21246]/[0.06] border-[#A21246]/20"
+                              : "bg-[#04315D]/[0.06] border-[#04315D]/20"
+                          }`}
+                        >
+                          <CycleAnimatedIcon num={step.num} />
+                        </div>
+                      </div>
+
+                      <h3 className="font-serif text-[21px] sm:text-[23px] font-bold text-[#04315D] mb-1.5 leading-snug group-hover:text-[#A21246] transition-colors">
+                        {step.title}
+                      </h3>
+                      <p className="text-[14.5px] text-[#556987] leading-relaxed">
+                        {step.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Feedback Loop Pill Beneath Journey */}
+            <div className="mt-10 flex items-center justify-center">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-[#FAF8F5] border border-[#E8E2D7] text-xs font-mono text-[#04315D] shadow-2xs">
+                <span className="font-bold text-[#A21246]">05. Improve</span>
+                <span className="text-[#556987]">continuously feeds evidence back into</span>
+                <span className="font-bold text-[#04315D]">01. Understand</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* SECTION 04 — FROM REACH TO OUTCOMES (5 Impact Pillars)         */}
+      {/* ============================================================== */}
+      <section
+        id="from-reach-to-outcomes"
+        className="scroll-mt-20 py-10 sm:py-14 bg-[#FAF8F5] border-b border-[#E8E2D7]"
+      >
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+            <div>
+              <h2 className="font-serif text-[28px] sm:text-[36px] lg:text-[42px] leading-[1.15] tracking-[-0.02em] text-[#04315D] font-normal">
+                From Reach to Outcomes
+              </h2>
+            </div>
+            <p className="text-base text-[#475569] max-w-[58ch]">
+              Five interconnected pillars that turn classroom participation into measurable, lifelong change.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6 items-stretch">
+            {[
+              {
+                title: "Gender Equity",
+                explanation:
+                  "Equitable access to health, financial, legal and leadership skills so adolescent girls stay in school and exercise agency.",
+                examples: [
+                  "3-level Life Skills for Girls curriculum (ages 13–18)",
+                  "High secondary-school retention in rural cohorts",
+                ],
+                Icon: Scale,
+                accent: "crimson" as const,
+                span: "lg:col-span-2",
+              },
+              {
+                title: "Environmental Sustainability",
+                explanation:
+                  "Contextual inquiry and hands-on STEM projects that connect classroom science with local ecological stewardship.",
+                examples: [
+                  "Student-led local water & waste audits",
+                  "Low-resource experiential STEM lab investigations",
+                ],
+                Icon: Leaf,
+                accent: "navy" as const,
+                span: "lg:col-span-2",
+              },
+              {
+                title: "Employment and Workforce Readiness",
+                explanation:
+                  "Practical English communication, digital fluency, and career pathways that bridge school learning with livelihoods.",
+                examples: [
+                  "4,000+ youth trained for workplace communication",
+                  "Career Awareness Programme for Grades 8–12",
+                ],
+                Icon: Briefcase,
+                accent: "crimson" as const,
+                span: "lg:col-span-2",
+              },
+              {
+                title: "Academic Persistence",
+                explanation:
+                  "Active, participatory pedagogy that replaces rote memorisation—boosting classroom confidence and examination marks.",
+                examples: [
+                  "90 hours of sustained learning per child annually",
+                  "Improved attendance, marks and school completion",
+                ],
+                Icon: GraduationCap,
+                accent: "navy" as const,
+                span: "lg:col-span-3",
+              },
+              {
+                title: "Agency and Self-Determination",
+                explanation:
+                  "WHO/UNICEF life skills embedded into everyday lessons so children question, collaborate, and act with confidence.",
+                examples: [
+                  "Student-led presentations & real-world problem solving",
+                  "604,000+ children building voice and agency",
+                ],
+                Icon: Compass,
+                accent: "crimson" as const,
+                span: "lg:col-span-3",
+              },
+            ].map((pillar) => {
+              const isCrimson = pillar.accent === "crimson";
+              const Icon = pillar.Icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className={`group relative bg-white border border-[#E8E2D7] hover:border-[#A21246]/40 rounded-2xl p-6 flex flex-col justify-between shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden ${pillar.span}`}
+                >
+                  <div
+                    className={`absolute top-0 left-0 right-0 h-1 ${
+                      isCrimson ? "bg-[#A21246]" : "bg-[#04315D]"
+                    }`}
+                  />
+
+                  <div>
+                    <div
+                      className={`w-12 h-12 rounded-2xl flex items-center justify-center border mb-4 transition-transform duration-300 group-hover:scale-105 ${
+                        isCrimson
+                          ? "bg-[#A21246]/[0.07] border-[#A21246]/20 text-[#A21246]"
+                          : "bg-[#04315D]/[0.07] border-[#04315D]/20 text-[#04315D]"
+                      }`}
+                    >
+                      <Icon className="w-6 h-6" />
+                    </div>
+
+                    <h3 className="font-serif text-[21px] sm:text-[22px] font-bold text-[#04315D] leading-snug mb-2 group-hover:text-[#A21246] transition-colors">
+                      {pillar.title}
+                    </h3>
+
+                    <p className="text-[14.5px] text-[#556987] leading-relaxed mb-5">
+                      {pillar.explanation}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#F1EBE1]">
+                    <span
+                      className={`text-xs font-mono uppercase tracking-wider font-bold block mb-2 ${
+                        isCrimson ? "text-[#A21246]" : "text-[#04315D]"
+                      }`}
+                    >
+                      Examples in Action
+                    </span>
+                    <ul className="space-y-1.5">
+                      {pillar.examples.map((example) => (
+                        <li
+                          key={example}
+                          className="flex items-start gap-2 text-[13.5px] text-[#334155] leading-snug"
+                        >
+                          <span
+                            className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${
+                              isCrimson ? "bg-[#A21246]" : "bg-[#04315D]"
+                            }`}
+                          />
+                          <span>{example}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* SECTION 05 — CAPITAL EFFICIENCY & METHODOLOGY                  */}
+      {/* ============================================================== */}
+      <section
+        id="capital-efficiency"
+        className="scroll-mt-20 py-10 sm:py-14 bg-white border-b border-[#E8E2D7]"
+      >
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
+            <div>
+              <h2 className="font-serif text-[28px] sm:text-[36px] lg:text-[42px] leading-[1.15] tracking-[-0.02em] text-[#04315D] font-normal">
+                Capital Efficiency
+              </h2>
+            </div>
+            <p className="text-base text-[#475569] max-w-[58ch]">
+              Shared curriculum R&amp;D, educator training, and partner distribution allow philanthropic capital to compound across classrooms.
+            </p>
+          </div>
+
+          {/* Simple Visual Capital Efficiency Dashboard */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mb-6">
+            <div className="bg-white border border-[#E8E2D7] rounded-2xl p-5 sm:p-6 shadow-xs">
+              <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#04315D] block mb-2">
+                Capital Deployed
+              </span>
+              <div className="font-serif text-[34px] sm:text-[38px] font-bold text-[#04315D] leading-none mb-2">
+                $450K
+              </div>
+              <p className="text-[13.5px] text-[#556987] leading-snug">
+                Cumulative investment into shared research, educator capacity &amp; delivery
+              </p>
+            </div>
+
+            <div className="bg-white border border-[#E8E2D7] rounded-2xl p-5 sm:p-6 shadow-xs">
+              <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#A21246] block mb-2">
+                Cost per Learner
+              </span>
+              <div className="font-serif text-[34px] sm:text-[38px] font-bold text-[#A21246] leading-none mb-2">
+                ~$0.75
+              </div>
+              <p className="text-[13.5px] text-[#556987] leading-snug">
+                Total capital deployed per child reached across all programmes
+              </p>
+            </div>
+
+            <div className="bg-[#04315D] text-white rounded-2xl p-5 sm:p-6 shadow-md">
+              <span className="text-xs font-mono uppercase tracking-wider font-bold text-[#FBCFE8] block mb-2">
+                Cost per Session Hour
+              </span>
+              <div className="font-serif text-[34px] sm:text-[38px] font-bold text-white leading-none mb-2">
+                &lt;1¢
+              </div>
+              <p className="text-[13.5px] text-white/80 leading-snug">
+                Operational cost per learner-hour delivered across the ecosystem
+              </p>
+            </div>
+          </div>
+
+          {/* Methodology & Disclaimer Box */}
+          <div className="bg-white border border-[#E8E2D7] rounded-2xl p-5 sm:p-6 shadow-2xs">
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#04315D]/[0.07] text-[#04315D] flex items-center justify-center shrink-0 mt-0.5">
+                <Info className="w-4 h-4" />
+              </div>
+              <div className="space-y-2 text-[14px] text-[#475569] leading-relaxed max-w-[75ch]">
+                <p>
+                  <strong className="text-[#04315D] font-semibold">Methodology:</strong>{" "}
+                  Unit-cost ratios are derived by dividing cumulative programme and ecosystem capital deployed ($450,000) by total children reached (604,000+) and estimated annual learner-hours (~54 million at 90 hours per learner per year, within an observed 48–72 million range).
+                </p>
+                <p>
+                  <strong className="text-[#A21246] font-semibold">Disclaimer:</strong>{" "}
+                  These metrics reflect operational cost-efficiency in educational programme delivery. They are not financial returns, investment yields, or a formal Social Return on Investment (SROI) valuation.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================== */}
+      {/* SECTION 06 — THE NEXT STAGE (With Animated Milestone Track)    */}
+      {/* ============================================================== */}
+      <section
+        id="next-stage"
+        className="scroll-mt-20 py-10 sm:py-14 bg-[#FAF8F5] border-b border-[#E8E2D7]"
+      >
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-10 lg:px-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6 flex flex-col justify-center">
               <h2 className="font-serif text-[30px] sm:text-[38px] lg:text-[42px] font-bold text-[#04315D] tracking-tight leading-[1.12] mb-4">
                 From 604,000 to the Next Million
               </h2>
 
-              {/* Narrative paragraphs */}
-              <div className="space-y-3 mb-6">
-                <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed">
-                  Our first phase has demonstrated the potential to deliver meaningful learning experiences at significant scale.
-                </p>
-                <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed">
-                  The next phase is about extending that model through technology, partnerships and new delivery models—including approaches that can take quality learning deeper into smaller towns and underserved communities.
-                </p>
-                <div className="relative pl-4 sm:pl-5 border-l-2 border-[#A21246]/40 py-0.5">
-                  <p className="text-sm sm:text-[15px] text-[#04315D] font-medium leading-relaxed">
-                    Our ambition is not simply to reach more people. It is to make meaningful learning more accessible, scalable and measurable.
-                  </p>
+              <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed mb-5">
+                Extending our proven learning model through technology, partnerships, and new delivery channels to reach underserved communities at scale.
+              </p>
+
+              {/* Animated Scale Milestone Track */}
+              <div className="bg-white border border-[#E8E2D7] rounded-2xl p-4 sm:p-5 mb-6 shadow-2xs">
+                <div className="flex items-center justify-between text-xs font-mono font-bold mb-2">
+                  <span className="text-[#A21246] flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-[#A21246] animate-ping" />
+                    604,000+ Achieved
+                  </span>
+                  <span className="text-[#04315D]">1,000,000+ Target</span>
+                </div>
+                <div className="w-full h-2.5 bg-[#F1EBE1] rounded-full overflow-hidden">
+                  <div className="h-full w-[60.4%] bg-gradient-to-r from-[#04315D] to-[#A21246] rounded-full" />
                 </div>
               </div>
 
-              {/* 3 Pillars: More learners. More learning. More opportunity. */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-                <div className="bg-white border border-[#E8E2D7] rounded-2xl p-3.5 sm:p-4 shadow-2xs">
-                  <div className="text-[10.5px] font-mono font-bold tracking-wider text-[#A21246] uppercase mb-0.5">
+                <div className="bg-white border border-[#E8E2D7] rounded-2xl p-4">
+                  <div className="text-xs font-mono font-bold tracking-wider text-[#A21246] uppercase mb-0.5">
                     Scale
                   </div>
-                  <div className="text-[14px] sm:text-[14.5px] font-semibold text-[#04315D]">
+                  <div className="text-[14.5px] font-semibold text-[#04315D]">
                     More learners.
                   </div>
                 </div>
 
-                <div className="bg-white border border-[#E8E2D7] rounded-2xl p-3.5 sm:p-4 shadow-2xs">
-                  <div className="text-[10.5px] font-mono font-bold tracking-wider text-[#04315D] uppercase mb-0.5">
+                <div className="bg-white border border-[#E8E2D7] rounded-2xl p-4">
+                  <div className="text-xs font-mono font-bold tracking-wider text-[#04315D] uppercase mb-0.5">
                     Depth
                   </div>
-                  <div className="text-[14px] sm:text-[14.5px] font-semibold text-[#04315D]">
+                  <div className="text-[14.5px] font-semibold text-[#04315D]">
                     More learning.
                   </div>
                 </div>
 
-                <div className="bg-white border border-[#E8E2D7] rounded-2xl p-3.5 sm:p-4 shadow-2xs">
-                  <div className="text-[10.5px] font-mono font-bold tracking-wider text-[#107C68] uppercase mb-0.5">
+                <div className="bg-white border border-[#E8E2D7] rounded-2xl p-4">
+                  <div className="text-xs font-mono font-bold tracking-wider text-[#A21246] uppercase mb-0.5">
                     Outcomes
                   </div>
-                  <div className="text-[14px] sm:text-[14.5px] font-semibold text-[#04315D]">
+                  <div className="text-[14.5px] font-semibold text-[#04315D]">
                     More opportunity.
                   </div>
                 </div>
               </div>
 
-              {/* CTA Link */}
               <div>
-                <a
+                <Link
                   href="/csr-support"
                   className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#A21246] hover:bg-[#850E38] text-white text-[14px] font-medium transition-all shadow-sm hover:shadow-md group"
                 >
                   <span>Partner with Ignis</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </a>
+                </Link>
               </div>
-
             </div>
 
-            {/* RIGHT COLUMN (Span 6): Group of Educators & Teachers Visual */}
             <div className="lg:col-span-6 flex justify-center">
-              <div className="relative w-full max-w-[620px] rounded-3xl overflow-hidden border border-[#E8E2D7] shadow-lg group bg-white">
+              <div className="relative w-full max-w-[580px] rounded-2xl overflow-hidden border border-[#E8E2D7] shadow-sm bg-white p-2.5">
                 <Image
-                  src="/images/next_stage_teachers_v2.jpg"
-                  alt="Group of educators and teachers trained by Ignis"
-                  width={1024}
-                  height={540}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="w-full h-auto block transition-transform duration-700 group-hover:scale-101"
-                  priority={false}
+                  src="/images/illustrations/home/metric-capacity.jpg"
+                  alt="Watercolor illustration of educators and teachers trained by Ignis"
+                  width={800}
+                  height={600}
+                  sizes="(max-width: 1024px) 100vw, 580px"
+                  className="w-full h-auto rounded-xl"
                 />
-                <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-3xl pointer-events-none" />
               </div>
             </div>
-
           </div>
-
         </div>
       </section>
 
-      {/* Footer */}
       <Footer />
     </main>
   );

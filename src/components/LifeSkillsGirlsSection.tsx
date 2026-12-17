@@ -16,16 +16,15 @@ export default function LifeSkillsGirlsSection() {
           
           {/* Left Column: Image */}
           <div className="lg:col-span-5 flex justify-center items-center">
-            <div className="w-full max-w-[480px] rounded-2xl overflow-hidden border border-[#E8E2D7] shadow-md hover:shadow-xl transition-all duration-300 bg-white p-2.5 group">
-              <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden">
-                <Image
-                  src="/images/life-skills-girls.png"
-                  alt="Young girls in classroom celebrating agency and learning with Ignis"
-                  fill
-                  className="object-cover group-hover:scale-102 transition-transform duration-500"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 480px"
-                />
-              </div>
+            <div className="w-full max-w-[460px] rounded-2xl overflow-hidden border border-[#E8E2D7] shadow-md hover:shadow-xl transition-all duration-300 bg-white p-2.5 group">
+              <Image
+                src="/images/illustrations/programmes/csr-girls-v3.jpg"
+                alt="Watercolor illustration of young girls celebrating agency and learning with Ignis"
+                width={594}
+                height={445}
+                className="w-full h-auto rounded-xl group-hover:scale-[1.02] transition-transform duration-500"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 460px"
+              />
             </div>
           </div>
 
@@ -49,7 +48,7 @@ export default function LifeSkillsGirlsSection() {
 
             {/* Paragraph 2 */}
             <p className="text-sm sm:text-[15px] text-[#556987] leading-relaxed">
-              Ignis Careers has developed a 3-level program appropriate for the age groups between 13 and 18. This program integrates basic life skills along with awareness about general and reproductive health, education and career opportunities, legal rights, etc. We have developed urban and rural models taking into account the socio-cultural variations. We adapt the course based on the cultural nuances of the place of implementation. The initiative empowers girls with not only information and guidance but also skills to negotiate skewed gender dynamics.
+              Ignis Careers has developed a 3-level programme appropriate for the age groups between 13 and 18. This programme integrates basic life skills along with awareness about general and reproductive health, education and career opportunities, legal rights, etc. We have developed urban and rural models taking into account the socio-cultural variations. We adapt the course based on the cultural nuances of the place of implementation. The initiative empowers girls with not only information and guidance but also skills to negotiate skewed gender dynamics.
             </p>
           </div>
 

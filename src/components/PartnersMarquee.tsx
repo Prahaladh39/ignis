@@ -137,11 +137,8 @@ export default function PartnersMarquee({
     };
   }, [selectedPartner]);
 
-  // We duplicate the list to achieve an infinite, seamless loop
-  const marqueeList = [...partners, ...partners];
-
   return (
-    <section className="relative py-10 sm:py-14 bg-white overflow-hidden border-b border-[#E8E2D7]">
+    <section className="relative py-10 sm:py-14 bg-white border-b border-[#E8E2D7]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
@@ -157,45 +154,34 @@ export default function PartnersMarquee({
 
           <p className="text-[#556987] text-sm sm:text-[15px] leading-relaxed font-normal">
             In our journey so far, we have collaborated with visionary companies, 
-            foundations, and government bodies that help us get a step closer to empowering every learner.
+            foundations, and government bodies that help us get a step closer to empowering every child.
           </p>
         </div>
-      </div>
 
-      {/* Marquee Track Container with Left & Right Gradient Fade */}
-      <div className="relative w-full overflow-hidden py-6">
-        {/* Left Fade Mask */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-r from-white via-white/90 to-transparent z-20 pointer-events-none" />
-
-        {/* Right Fade Mask */}
-        <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-40 bg-gradient-to-l from-white via-white/90 to-transparent z-20 pointer-events-none" />
-
-        {/* Moving Marquee Strip */}
-        <div className="animate-marquee flex items-center gap-14 sm:gap-20 px-6">
-          {marqueeList.map((partner, index) => (
+        {/* Static Responsive Row of Partner Logos */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 sm:gap-8 items-center justify-items-center py-2">
+          {partners.map((partner) => (
             <button
-              key={`${partner.name}-${index}`}
+              key={partner.name}
               type="button"
               onClick={() => setSelectedPartner(partner)}
               title={`Click to see our partnership with ${partner.name}`}
-              className="group flex-shrink-0 flex items-center justify-center px-4 py-3 transition-all duration-300 cursor-pointer focus:outline-none rounded-2xl hover:bg-[#FAF7F2]/80 focus-visible:ring-2 focus-visible:ring-[#A21246]"
+              className="group flex items-center justify-center p-3 transition-all duration-200 cursor-pointer focus:outline-none rounded-2xl hover:bg-[#FAF7F2] focus-visible:ring-2 focus-visible:ring-[#A21246] w-full"
             >
               {partner.logo ? (
-                <div className="relative flex items-center justify-center transition-all duration-300 group-hover:scale-105">
-                  <Image
-                    src={partner.logo}
-                    alt={partner.name}
-                    width={280}
-                    height={110}
-                    className="max-h-[90px] sm:max-h-[110px] max-w-[220px] sm:max-w-[280px] w-auto h-auto object-contain transition-opacity duration-300 opacity-95 group-hover:opacity-100 mix-blend-multiply"
-                  />
-                </div>
+                <Image
+                  src={partner.logo}
+                  alt={partner.name}
+                  width={200}
+                  height={80}
+                  className="max-h-[64px] sm:max-h-[76px] max-w-[160px] sm:max-w-[200px] w-auto h-auto object-contain opacity-95 group-hover:opacity-100 transition-transform duration-200 group-hover:scale-105 mix-blend-multiply"
+                />
               ) : (
-                <div className="text-center px-6 py-3">
+                <div className="text-center px-3 py-2">
                   <div className="text-xs uppercase tracking-wider text-[#A21246] font-semibold mb-1">
                     {partner.category || "Partner"}
                   </div>
-                  <div className="text-base sm:text-lg font-semibold text-[#04315D] group-hover:text-[#A21246] transition-colors leading-snug">
+                  <div className="text-sm sm:text-base font-semibold text-[#04315D] group-hover:text-[#A21246] transition-colors leading-snug">
                     {partner.name}
                   </div>
                 </div>

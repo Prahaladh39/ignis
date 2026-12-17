@@ -3,24 +3,11 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingCta from "@/components/FloatingCta";
 import PartnersMarquee from "@/components/PartnersMarquee";
-import RuralTeacherFellowsSection from "@/components/RuralTeacherFellowsSection";
-import ResearchCapacitySection from "@/components/ResearchCapacitySection";
-import LifeSkillsGirlsSection from "@/components/LifeSkillsGirlsSection";
-import YouthEmploymentSection from "@/components/YouthEmploymentSection";
-import TeacherTrainingSection from "@/components/TeacherTrainingSection";
 import IgnisInMediaMarquee from "@/components/IgnisInMediaMarquee";
 import Link from "next/link";
-import {
-  Sparkles,
-  BookOpen,
-  GraduationCap,
-  Compass,
-  Lightbulb,
-  Pencil,
-  Atom,
-  Languages,
-  ArrowRight,
-} from "lucide-react";
+import Image from "next/image";
+import { getCsrPageData } from "@/sanity/lib/queries";
+import { Sparkles, BookOpen, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "CSR Support & Partnerships | Ignis Careers",
@@ -28,114 +15,127 @@ export const metadata: Metadata = {
     "Partner with Ignis through Corporate Social Responsibility (CSR) initiatives to build foundational life skills, language proficiency, and student agency across underserved communities in India.",
 };
 
-export default function CsrSupportPage() {
+export default async function CsrSupportPage() {
+  const csrData = await getCsrPageData();
+
+  const heroTitle = csrData?.heroTitle || "High-Impact CSR Collaborations";
+  const heroSubtitle =
+    csrData?.heroSubtitle ||
+    "Co-create sustainable, measurable impact in government and affordable private schools. Ignis aligns with your CSR mandates in education, life skills, and teacher capacity building.";
+
+  const csrProgrammes = [
+    {
+      id: "fellows",
+      title: "Rural Teacher Fellows Programme",
+      summary: "1–2 year community teaching fellowships embedded in rural government schools.",
+      audience: "Rural government schools & local community fellows",
+      impact: "26,000+ children reached across 88+ schools",
+      image: "/images/illustrations/programmes/csr-fellows-v3.jpg",
+      href: "/#work-with-us",
+      linkLabel: "Explore Fellowship",
+      accentColor: "#A21246",
+    },
+    {
+      id: "research",
+      title: "Research and Capacity Building",
+      summary: "Field surveys, curriculum design, and training for partner organisations.",
+      audience: "NGOs, foundations & state education systems",
+      impact: "200,000+ children reached through partners",
+      image: "/images/illustrations/programmes/csr-research-v3.jpg",
+      href: "/programmes/learning-systems",
+      linkLabel: "Explore Research",
+      accentColor: "#04315D",
+    },
+    {
+      id: "girls",
+      title: "Life Skills for Girls",
+      summary: "3-level health, financial, and legal rights curriculum for adolescent girls.",
+      audience: "Adolescent girls aged 13–18 (urban & rural)",
+      impact: "3 structured levels supporting school retention & agency",
+      image: "/images/illustrations/programmes/csr-girls-v3.jpg",
+      href: "/#work-with-us",
+      linkLabel: "Explore Girls' Programme",
+      accentColor: "#A21246",
+    },
+    {
+      id: "youth",
+      title: "Employment Enhancement Programme for Youth",
+      summary: "English communication and workplace readiness training for college youth.",
+      audience: "College students & recent graduates entering the workforce",
+      impact: "4,000+ youth trained for workplace communication",
+      image: "/images/illustrations/programmes/csr-youth-v3.jpg",
+      href: "/#work-with-us",
+      linkLabel: "Explore Youth Programme",
+      accentColor: "#04315D",
+    },
+    {
+      id: "teachers",
+      title: "Teacher Training for Participatory Learning",
+      summary: "Activity-based and hybrid pedagogy workshops for school educators.",
+      audience: "School teachers & institutional educators",
+      impact: "12,000+ teachers trained across 1,500+ schools",
+      image: "/images/illustrations/programmes/csr-teachers-v3.jpg",
+      href: "/programmes/teacher-development",
+      linkLabel: "Explore Teacher Training",
+      accentColor: "#A21246",
+    },
+  ];
+  const partnershipCategories = [
+    {
+      id: "ngos-foundations",
+      title: "NGOs and Foundations",
+      description: "Programme design and implementation for underserved learners.",
+      image: "/images/illustrations/home/audience-ngos.jpg",
+      href: "#partnership-programmes",
+      ctaLabel: "Explore NGO Partnerships",
+      cardBg: "bg-white border-[#E8E2D7] hover:border-[#A21246]/40",
+      accentColor: "#A21246",
+      ctaClass: "bg-[#A21246] hover:bg-[#850D37] text-white",
+    },
+    {
+      id: "government-systems",
+      title: "Government and Education Systems",
+      description: "Scalable learning models for teachers, schools and communities.",
+      image: "/images/illustrations/programmes/csr-fellows-v3.jpg",
+      href: "#partnership-programmes",
+      ctaLabel: "Explore System Models",
+      cardBg: "bg-[#F4F7FA] border-[#D5E0EB] hover:border-[#04315D]/40",
+      accentColor: "#04315D",
+      ctaClass: "bg-[#04315D] hover:bg-[#032344] text-white",
+    },
+    {
+      id: "csr-funders",
+      title: "CSR Partners and Funders",
+      description: "Support for educational programmes and measurable social impact.",
+      image: "/images/illustrations/home/audience-funders.jpg",
+      href: "#partnership-programmes",
+      ctaLabel: "Explore CSR & Impact",
+      cardBg: "bg-[#FDF7F9] border-[#F0D9E2] hover:border-[#A21246]/40",
+      accentColor: "#850D37",
+      ctaClass: "bg-[#850D37] hover:bg-[#6D0A2D] text-white",
+    },
+  ];
+
   return (
     <main className="min-h-screen bg-[#F8F5EF] flex flex-col">
       {/* Header Navigation */}
       <Navbar />
 
-      {/* Top Pointy Navigation Bar: Exact 5-Column Single Row with larger floating buttons & natural text wrapping */}
-      <section className="sticky top-[72px] sm:top-[80px] z-30 w-full bg-white/95 backdrop-blur-md border-b border-[#E8E2D7] py-3 sm:py-4 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8">
-          <nav aria-label="CSR Programme Navigation" className="grid grid-cols-5 gap-2 sm:gap-3 lg:gap-3.5 w-full items-stretch">
-            <a
-              href="#rural-teacher-fellows"
-              className="group flex items-center justify-center text-center p-2.5 sm:p-3 lg:p-4 rounded-xl sm:rounded-2xl bg-[#A21246] hover:bg-[#860C38] text-white border border-[#A21246]/30 transition-all duration-300 shadow-[0_6px_16px_rgba(162,18,70,0.28)] hover:shadow-[0_10px_24px_rgba(162,18,70,0.45)] hover:-translate-y-1 active:translate-y-0 min-h-[58px] sm:min-h-[68px] lg:min-h-[76px]"
-            >
-              <span className="text-[12px] sm:text-[13.5px] lg:text-[15px] font-semibold leading-tight">
-                Rural Teacher Fellows Programme
-              </span>
-            </a>
-
-            <a
-              href="#research-capacity-building"
-              className="group flex items-center justify-center text-center p-2.5 sm:p-3 lg:p-4 rounded-xl sm:rounded-2xl bg-[#A21246] hover:bg-[#860C38] text-white border border-[#A21246]/30 transition-all duration-300 shadow-[0_6px_16px_rgba(162,18,70,0.28)] hover:shadow-[0_10px_24px_rgba(162,18,70,0.45)] hover:-translate-y-1 active:translate-y-0 min-h-[58px] sm:min-h-[68px] lg:min-h-[76px]"
-            >
-              <span className="text-[12px] sm:text-[13.5px] lg:text-[15px] font-semibold leading-tight">
-                Research & Capacity Building
-              </span>
-            </a>
-
-            <a
-              href="#life-skills-girls"
-              className="group flex items-center justify-center text-center p-2.5 sm:p-3 lg:p-4 rounded-xl sm:rounded-2xl bg-[#A21246] hover:bg-[#860C38] text-white border border-[#A21246]/30 transition-all duration-300 shadow-[0_6px_16px_rgba(162,18,70,0.28)] hover:shadow-[0_10px_24px_rgba(162,18,70,0.45)] hover:-translate-y-1 active:translate-y-0 min-h-[58px] sm:min-h-[68px] lg:min-h-[76px]"
-            >
-              <span className="text-[12px] sm:text-[13.5px] lg:text-[15px] font-semibold leading-tight">
-                Life Skills for Girls
-              </span>
-            </a>
-
-            <a
-              href="#youth-employment-programme"
-              className="group flex items-center justify-center text-center p-2.5 sm:p-3 lg:p-4 rounded-xl sm:rounded-2xl bg-[#A21246] hover:bg-[#860C38] text-white border border-[#A21246]/30 transition-all duration-300 shadow-[0_6px_16px_rgba(162,18,70,0.28)] hover:shadow-[0_10px_24px_rgba(162,18,70,0.45)] hover:-translate-y-1 active:translate-y-0 min-h-[58px] sm:min-h-[68px] lg:min-h-[76px]"
-            >
-              <span className="text-[11.5px] sm:text-[13px] lg:text-[14.5px] font-semibold leading-tight">
-                Employment Enhancement for Youth
-              </span>
-            </a>
-
-            <a
-              href="#teacher-training-participatory-learning"
-              className="group flex items-center justify-center text-center p-2.5 sm:p-3 lg:p-4 rounded-xl sm:rounded-2xl bg-[#A21246] hover:bg-[#860C38] text-white border border-[#A21246]/30 transition-all duration-300 shadow-[0_6px_16px_rgba(162,18,70,0.28)] hover:shadow-[0_10px_24px_rgba(162,18,70,0.45)] hover:-translate-y-1 active:translate-y-0 min-h-[58px] sm:min-h-[68px] lg:min-h-[76px]"
-            >
-              <span className="text-[11.5px] sm:text-[13px] lg:text-[14.5px] font-semibold leading-tight">
-                Teacher Training for Learning
-              </span>
-            </a>
-          </nav>
-        </div>
-      </section>
-
       {/* Hero Intro for CSR Support */}
-      <section className="relative pt-8 pb-10 lg:pt-12 lg:pb-14 bg-gradient-to-b from-[#F2EDE2]/60 to-[#F8F5EF] border-b border-[#E8E2D7] overflow-hidden">
-        {/* Subtle study-related floating background icons */}
-        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
-          {/* Top-left: Book */}
-          <div className="animate-float-slow absolute top-8 left-[8%] text-[#04315D]/[0.18] rotate-[-12deg]">
-            <BookOpen className="w-14 h-14 sm:w-16 sm:h-16" strokeWidth={1.5} />
-          </div>
-
-          {/* Top-right: Graduation Cap */}
-          <div className="animate-float-reverse absolute top-10 right-[10%] text-[#A21246]/[0.18] rotate-[15deg]">
-            <GraduationCap className="w-16 h-16 sm:w-20 sm:h-20" strokeWidth={1.5} />
-          </div>
-
-          {/* Middle-left: Compass / Geometry */}
-          <div className="animate-float-reverse absolute top-1/2 left-[4%] -translate-y-1/2 text-[#A21246]/[0.16] rotate-[8deg]">
-            <Compass className="w-12 h-12 sm:w-14 sm:h-14" strokeWidth={1.5} />
-          </div>
-
-          {/* Middle-right: Atom / Science */}
-          <div className="animate-float-slow absolute top-1/2 right-[5%] -translate-y-1/2 text-[#04315D]/[0.16] rotate-[-10deg]">
-            <Atom className="w-14 h-14 sm:w-16 sm:h-16" strokeWidth={1.5} />
-          </div>
-
-          {/* Bottom-left: Pencil */}
-          <div className="animate-float-slow absolute bottom-6 left-[14%] text-[#04315D]/[0.18] rotate-[-25deg]">
-            <Pencil className="w-10 h-10 sm:w-12 sm:h-12" strokeWidth={1.5} />
-          </div>
-
-          {/* Bottom-right: Languages / Communication */}
-          <div className="animate-float-reverse absolute bottom-8 right-[15%] text-[#A21246]/[0.18] rotate-[12deg]">
-            <Languages className="w-11 h-11 sm:w-13 sm:h-13" strokeWidth={1.5} />
-          </div>
-
-          {/* Soft ambient light accents */}
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-gradient-to-tr from-[#A21246]/5 to-[#04315D]/5 rounded-full blur-3xl" />
-        </div>
+      <section className="relative pt-8 pb-10 lg:pt-12 lg:pb-14 bg-[#F8F5EF] border-b border-[#E8E2D7] overflow-hidden">
 
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 text-center max-w-4xl relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A21246]/10 border border-[#A21246]/20 text-xs font-semibold tracking-wider text-[#A21246] uppercase mb-6">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>CSR &amp; Social Impact Partnerships</span>
+            <span>NGOs, Foundations &amp; Governments</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-[#04315D] font-normal tracking-tight leading-[1.15] mb-6">
-            High-Impact CSR Collaborations
+            {heroTitle}
           </h1>
 
           <p className="text-base sm:text-[17px] text-[#556987] font-normal leading-relaxed max-w-2xl mx-auto mb-9">
-            Co-create sustainable, measurable impact in government and affordable private schools. Ignis aligns with your CSR mandates in education, life skills, and teacher capacity building.
+            {heroSubtitle}
           </p>
 
           {/* Prominent Action Buttons: Explore Programmes & Collaborate With Us */}
@@ -159,25 +159,142 @@ export default function CsrSupportPage() {
         </div>
       </section>
 
-      {/* Section 1: Our Clients (Marquee Scroller) */}
-      <PartnersMarquee showBadge={false} heading="Our Clients" />
+      {/* Three Visually Distinct Partnership Categories */}
+      <section className="py-10 sm:py-14 bg-white border-b border-[#E8E2D7]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <h2 className="font-serif text-[26px] sm:text-[34px] lg:text-[38px] text-[#04315D] font-normal tracking-tight leading-tight mb-2">
+              How We Partner With Organisations
+            </h2>
+            <p className="text-base text-[#556987] leading-relaxed">
+              Select the partnership model aligned with your mission, schools, or social impact goals.
+            </p>
+          </div>
 
-      {/* Section 2: Rural Teacher Fellows Programme */}
-      <RuralTeacherFellowsSection />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            {partnershipCategories.map((category) => (
+              <Link
+                key={category.id}
+                href={category.href}
+                className={`group relative flex flex-col justify-between rounded-2xl border p-5 sm:p-6 shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden ${category.cardBg}`}
+              >
+                <div
+                  className="absolute top-0 left-6 right-6 h-1 rounded-b-full transition-all group-hover:left-3 group-hover:right-3"
+                  style={{ backgroundColor: category.accentColor }}
+                />
 
-      {/* Section 3: Research and Capacity Building */}
-      <ResearchCapacitySection />
+                <div>
+                  <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-white mb-4 border border-[#E8E2D7]/80">
+                    <Image
+                      src={category.image}
+                      alt={category.title}
+                      fill
+                      sizes="(max-width: 768px) 92vw, 400px"
+                      className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
 
-      {/* Section 4: Life Skills for Girls */}
-      <LifeSkillsGirlsSection />
+                  <h3 className="font-serif text-[21px] sm:text-[22px] font-bold text-[#04315D] leading-snug mb-2 group-hover:text-[#A21246] transition-colors">
+                    {category.title}
+                  </h3>
 
-      {/* Section 5: Employment Enhancement Programme for Youth */}
-      <YouthEmploymentSection />
+                  <p className="text-[15px] text-[#556987] leading-relaxed mb-5">
+                    {category.description}
+                  </p>
+                </div>
 
-      {/* Section 6: Teacher Training for Participatory Learning */}
-      <TeacherTrainingSection />
+                <div
+                  className={`inline-flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl text-[14px] font-semibold transition-colors ${category.ctaClass}`}
+                >
+                  <span>{category.ctaLabel}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      {/* Section 7: Ignis in Media (Marquee Scroller) */}
+      {/* Visual Programme Catalogue (5 CSR Programmes) */}
+      <section id="partnership-programmes" className="scroll-mt-24 py-10 sm:py-14 bg-[#FAF8F5] border-b border-[#E8E2D7]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <span className="text-xs font-bold tracking-[0.16em] uppercase text-[#A21246] block mb-1.5">
+              CSR Programme Catalogue
+            </span>
+            <h2 className="font-serif text-[26px] sm:text-[34px] lg:text-[38px] text-[#04315D] font-normal tracking-tight leading-tight">
+              Partnership Programmes at a Glance
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+            {csrProgrammes.map((item) => (
+              <Link
+                key={item.id}
+                href={item.href}
+                className="group relative h-full flex flex-col justify-between rounded-2xl border border-[#E8E2D7] bg-white p-5 sm:p-6 shadow-xs hover:shadow-lg hover:-translate-y-1 hover:border-[#A21246]/40 transition-all duration-300 overflow-hidden"
+              >
+                <div
+                  className="absolute top-0 left-6 right-6 h-[3px] rounded-b-full transition-all group-hover:left-2 group-hover:right-2"
+                  style={{ backgroundColor: item.accentColor }}
+                />
+
+                <div>
+                  <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#FAF8F5] mb-4 border border-[#E8E2D7]/60">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 768px) 92vw, 420px"
+                      className="object-contain p-1.5 transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+
+                  <h3 className="font-serif text-[20px] sm:text-[21px] font-bold text-[#04315D] leading-snug mb-2 group-hover:text-[#A21246] transition-colors">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-[14.5px] text-[#556987] leading-relaxed mb-4">
+                    {item.summary}
+                  </p>
+
+                  <dl className="space-y-2 pt-3 border-t border-[#F1EBE1] mb-4 text-[13.5px]">
+                    <div className="flex flex-col gap-0.5">
+                      <dt className="text-xs font-mono uppercase tracking-wider font-semibold text-[#64748B]">
+                        Target Audience
+                      </dt>
+                      <dd className="text-[#04315D] font-medium leading-snug">
+                        {item.audience}
+                      </dd>
+                    </div>
+                    <div className="flex flex-col gap-0.5">
+                      <dt className="text-xs font-mono uppercase tracking-wider font-semibold text-[#64748B]">
+                        Verified Impact
+                      </dt>
+                      <dd className="font-semibold leading-snug" style={{ color: item.accentColor }}>
+                        {item.impact}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div
+                  className="pt-3 border-t border-[#F1EBE1] flex items-center justify-between text-[14px] font-semibold"
+                  style={{ color: item.accentColor }}
+                >
+                  <span>{item.linkLabel}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 1: Our Partners (Marquee Scroller) */}
+      <PartnersMarquee showBadge={false} heading="Our Partners" />
+
+      {/* Section 2: Ignis in Media (Marquee Scroller) */}
       <IgnisInMediaMarquee />
 
       {/* Floating CTA for Mobile */}

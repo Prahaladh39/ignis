@@ -75,12 +75,12 @@ export default function GeographySection() {
             {/* Interactive Reach State Badges */}
             <div className="bg-[#FAF8F5] border border-[#E8E2D7] rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 mb-6 sm:mb-8">
               <div className="flex items-center justify-between gap-2 mb-3 sm:mb-4">
-                <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#04315D] font-bold flex items-center gap-1.5 sm:gap-2 min-w-0">
+                <span className="text-xs sm:text-xs font-mono uppercase tracking-wider text-[#04315D] font-bold flex items-center gap-1.5 sm:gap-2 min-w-0">
                   <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#A21246] shrink-0 animate-pulse" />
                   <span className="truncate hidden sm:inline">Active Implementation States</span>
                   <span className="truncate sm:hidden">Active States</span>
                 </span>
-                <span className="shrink-0 whitespace-nowrap text-[10.5px] sm:text-xs font-mono font-bold text-[#A21246] bg-[#A21246]/10 px-2 sm:px-2.5 py-0.5 rounded-full border border-[#A21246]/20">
+                <span className="shrink-0 whitespace-nowrap text-xs sm:text-xs font-mono font-bold text-[#A21246] bg-[#A21246]/10 px-2 sm:px-2.5 py-0.5 rounded-full border border-[#A21246]/20">
                   {reachedStates.length} States & UTs
                 </span>
               </div>
@@ -120,13 +120,13 @@ export default function GeographySection() {
                   <span className="text-xs font-bold tracking-wider uppercase text-[#04315D] whitespace-nowrap">
                     Our Reach
                   </span>
-                  <span className="text-[10px] sm:text-[11px] text-[#64748B] font-mono whitespace-nowrap shrink-0">
+                  <span className="text-xs sm:text-xs text-[#64748B] font-mono whitespace-nowrap shrink-0">
                     · 10 States & UTs
                   </span>
                 </div>
 
                 <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                  <span className="text-[11px] text-[#64748B] font-mono hidden md:inline">
+                  <span className="text-xs text-[#64748B] font-mono hidden md:inline">
                     Interactive Map
                   </span>
                   <button
@@ -136,7 +136,7 @@ export default function GeographySection() {
                       setReplayKey((k) => k + 1);
                     }}
                     title="Replay sequence"
-                    className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10.5px] sm:text-[11px] font-mono font-medium text-[#04315D] hover:bg-white border border-[#E8E2D7]/70 hover:border-[#E8E2D7] transition-all flex items-center gap-1 sm:gap-1.5 shadow-2xs"
+                    className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-xs sm:text-xs font-mono font-medium text-[#04315D] hover:bg-white border border-[#E8E2D7]/70 hover:border-[#E8E2D7] transition-all flex items-center gap-1 sm:gap-1.5 shadow-2xs"
                   >
                     <RotateCcw className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#A21246]" />
                     <span>Replay</span>
@@ -156,9 +156,9 @@ export default function GeographySection() {
               </div>
 
               {/* Subtle footer instruction */}
-              <div className="w-full text-center pt-2 sm:pt-2.5 border-t border-[#E8E2D7]/50 text-[11px] text-[#64748B] flex items-center justify-between">
+              <div className="w-full text-center pt-2 sm:pt-2.5 border-t border-[#E8E2D7]/50 text-xs text-[#64748B] flex items-center justify-between">
                 <span>Click states or badges to focus</span>
-                <span className="font-mono text-[10px] text-[#A21246] font-semibold">
+                <span className="font-mono text-xs text-[#A21246] font-semibold">
                   100% Vector Geometries
                 </span>
               </div>

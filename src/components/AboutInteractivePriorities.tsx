@@ -40,13 +40,13 @@ const PRIORITIES: PriorityItem[] = [
     title: "Low-Cost Private Schools (APS)",
     subtitle: "Affordable Private Schools charging <INR 20,000 ($200–$300) / year",
     icon: Building2,
-    cost: "SGD 13 (₹800) / student / year",
+    cost: "USD 10 (₹800) / child / year",
     scaleGoal: "Targeting 2.2 Million students by 2027",
     description:
       "Ignis has partnered with over 650 affordable private schools, reaching 200,000+ children in the last 6 years alone. Our English and Life Skills Lab is a turnkey capacity-building programme that equips local teachers to lead joyful, participatory learning rather than rote memorization.",
     highlights: [
       "Works with budget schools charging <INR 20,000 per year",
-      "Delivered at an ultra-lean cost of just SGD 13/student annually",
+      "Delivered at an ultra-lean cost of just USD 10/child annually",
       "Rolling out mobile apps for synchronous hybrid STEM + English learning",
       "Scaling to 2.2 million learners across semi-urban and rural clusters by 2027",
     ],
@@ -63,14 +63,14 @@ const PRIORITIES: PriorityItem[] = [
     title: "Teacher Fellowship for Government Schools",
     subtitle: "Community-based systemic intervention in public schools",
     icon: GraduationCap,
-    cost: "SGD 75 / student / year",
+    cost: "USD 55 / child / year",
     scaleGoal: "Expanding to 920 government schools by 2027",
     description:
       "A deeply rooted community fellowship supported by pioneering institutional philanthropic funds such as the H T Parekh Foundation. Ignis fellows work directly inside state-run government schools to transform classroom dynamics, mentor teachers, and bridge learning deficits.",
     highlights: [
       "Scaled to 32 model government schools with intensive support",
       "Supported by prestigious philanthropic foundations like H T Parekh Foundation",
-      "Comprehensive community-based intervention at SGD 75/student per year",
+      "Comprehensive community-based intervention at USD 55/child per year",
       "Establishing a dedicated institutional scaling division targeting 920 schools by 2027",
     ],
     color: {
@@ -277,7 +277,7 @@ export default function AboutInteractivePriorities() {
                   Acumen Lean Data Verified
                 </p>
                 <p className="text-xs text-[#556987]">
-                  80% of beneficiaries earn &lt; SGD 8/day; 90% college enrollment rate after intervention.
+                  80% of beneficiaries earn &lt; USD 6/day; 90% college enrollment rate after intervention.
                 </p>
               </div>
             </div>

@@ -41,15 +41,14 @@ export default function YouthEmploymentSection() {
           {/* Right Column: Image */}
           <div className="lg:col-span-5 flex justify-center items-center">
             <div className="w-full max-w-[480px] rounded-2xl overflow-hidden border border-[#E8E2D7] shadow-sm hover:shadow-md transition-all duration-300 bg-white p-2.5">
-              <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden">
-                <Image
-                  src="/images/youth-enhancement.png"
-                  alt="Ignis Employment Enhancement Programme for Youth training session in progress"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 480px"
-                />
-              </div>
+              <Image
+                src="/images/illustrations/programmes/csr-youth-v3.jpg"
+                alt="Watercolor illustration of Ignis Employment Enhancement Programme for Youth"
+                width={840}
+                height={473}
+                className="w-full h-auto rounded-xl"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 480px"
+              />
             </div>
           </div>
 

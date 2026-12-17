@@ -1,16 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import type { ComponentType } from "react";
+import Image from "next/image";
 import { ArrowRight, X } from "lucide-react";
-import { ArrowIcon, HeartIcon, LandmarkIcon, SchoolIcon, TrendIcon } from "./audience/icons";
-import {
-  CommunityIllustration,
-  GrowthIllustration,
-  SchoolIllustration,
-} from "./audience/illustrations";
-
-type IconComponent = ComponentType<{ className?: string }>;
+import { ArrowIcon } from "./audience/icons";
 
 type Theme = {
   card: string;
@@ -25,22 +18,11 @@ type CardData = {
   audience: string;
   audienceSize: string;
   tagline?: { lead: string; highlight: string };
-  icons: { Icon: IconComponent; tile: string }[];
   badge?: string;
-  rows?: { label: string; text: string; labelClass: string; boxClass: string }[];
-  Illustration: ComponentType<{ className?: string }>;
-  illustrationMinH: string;
+  rows?: { label: string; text: string; description?: string; labelClass: string; boxClass: string }[];
+  illustrationImage: string;
   cta: { label: string; modalAudience: string };
   theme: Theme;
-};
-
-const tiles = {
-  orange:
-    "bg-[linear-gradient(145deg,#FFA45B,#D4500A)] shadow-[inset_0_2px_0_rgba(255,255,255,0.45),0_14px_24px_-10px_rgba(212,80,10,0.7)]",
-  teal: "bg-[linear-gradient(145deg,#3FC5A6,#0B6B58)] shadow-[inset_0_2px_0_rgba(255,255,255,0.45),0_14px_24px_-10px_rgba(15,143,116,0.7)]",
-  pink: "bg-[linear-gradient(145deg,#FF7FA8,#B3144A)] shadow-[inset_0_2px_0_rgba(255,255,255,0.45),0_14px_24px_-10px_rgba(179,20,74,0.6)]",
-  crimson:
-    "bg-[linear-gradient(145deg,#FF6C9D,#B20F47)] shadow-[inset_0_2px_0_rgba(255,255,255,0.45),0_14px_24px_-10px_rgba(214,22,90,0.75)]",
 };
 
 const CARDS: CardData[] = [
@@ -48,46 +30,44 @@ const CARDS: CardData[] = [
     id: "schools",
     audience: "With Schools",
     audienceSize: "text-[24px] sm:text-[27px]",
-    icons: [{ Icon: SchoolIcon, tile: tiles.orange }],
     rows: [
       {
         label: "Programme 01",
         text: "English and Life Skills",
-        labelClass: "text-[#D4500A]",
+        description:
+          "Empower learners with communication, critical thinking and essential life skills.",
+        labelClass: "text-[#04315D]",
         boxClass:
-          "border-[#FCE5D4] shadow-[0_8px_18px_-14px_rgba(212,80,10,0.45)]",
+          "border-[#D0E1F3] shadow-[0_8px_18px_-14px_rgba(4,49,93,0.35)]",
       },
       {
         label: "Programme 02",
         text: "Life Skills, Science and Mathematics",
-        labelClass: "text-[#D4500A]",
+        description:
+          "Foster curiosity, scientific thinking and problem-solving skills.",
+        labelClass: "text-[#04315D]",
         boxClass:
-          "border-[#FCE5D4] shadow-[0_8px_18px_-14px_rgba(212,80,10,0.45)]",
+          "border-[#D0E1F3] shadow-[0_8px_18px_-14px_rgba(4,49,93,0.35)]",
       },
     ],
-    Illustration: SchoolIllustration,
-    illustrationMinH: "min-h-[90px]",
+    illustrationImage: "/images/illustrations/home/audience-schools.jpg",
     cta: { label: "Explore this route", modalAudience: "With Schools" },
     theme: {
       card: "border border-[#E8E2D7] bg-white shadow-sm hover:shadow-md",
       title: "text-[#04315D]",
-      mark: "bg-[linear-gradient(rgba(255,178,122,0.6),rgba(255,178,122,0.6))]",
-      cta: "bg-[linear-gradient(100deg,#D4500A,#F08A2E)] shadow-[0_12px_22px_-8px_rgba(212,80,10,0.6)]",
-      ctaArrow: "text-[#D4500A]",
+      mark: "bg-[linear-gradient(rgba(4,49,93,0.12),rgba(4,49,93,0.12))]",
+      cta: "bg-[linear-gradient(100deg,#04315D,#1E6091)] shadow-[0_12px_22px_-8px_rgba(4,49,93,0.5)]",
+      ctaArrow: "text-[#04315D]",
     },
   },
   {
     id: "ngos-governments",
     audience: "With NGOs, Foundations & Governments",
     audienceSize: "text-[21px] sm:text-[23px]",
-    icons: [
-      { Icon: HeartIcon, tile: tiles.teal },
-      { Icon: LandmarkIcon, tile: tiles.teal },
-    ],
     rows: [
       {
         label: "NGOs & Foundations",
-        text: "Design and implement programmes for underserved learners.",
+        text: "Co-create and implement inclusive, context-driven learning programmes for underserved communities.",
         labelClass: "text-[#0B6B58]",
         boxClass:
           "border-[#D3ECE4] shadow-[0_8px_18px_-14px_rgba(15,143,116,0.5)]",
@@ -100,8 +80,7 @@ const CARDS: CardData[] = [
           "border-[#D3ECE4] shadow-[0_8px_18px_-14px_rgba(15,143,116,0.5)]",
       },
     ],
-    Illustration: CommunityIllustration,
-    illustrationMinH: "min-h-[90px]",
+    illustrationImage: "/images/illustrations/home/audience-ngos.jpg",
     cta: { label: "Explore partnership models", modalAudience: "With NGOs, Foundations & Governments" },
     theme: {
       card: "border border-[#E8E2D7] bg-white shadow-sm hover:shadow-md",
@@ -119,9 +98,7 @@ const CARDS: CardData[] = [
       lead: "Support the next generation for ",
       highlight: "contextual and technology-enabled learning.",
     },
-    icons: [{ Icon: TrendIcon, tile: tiles.crimson }],
-    Illustration: GrowthIllustration,
-    illustrationMinH: "min-h-[100px]",
+    illustrationImage: "/images/illustrations/home/audience-funders.jpg",
     cta: { label: "Explore funding routes", modalAudience: "With Funders & Investors" },
     theme: {
       card: "border border-[#E8E2D7] bg-white shadow-sm hover:shadow-md",
@@ -180,15 +157,6 @@ export default function FutureActionSection() {
         {/* MAIN PITCH: Can education help young people shape futures?      */}
         {/* ============================================================== */}
         <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-          {/* Eyebrow */}
-          <div className="flex items-center justify-center gap-2.5 mb-3 sm:mb-3.5">
-            <span className="w-6 h-[2px] bg-[#A21246]" aria-hidden="true" />
-            <span className="text-[12px] sm:text-[13px] font-bold tracking-[0.16em] uppercase text-[#A21246]">
-              Let’s Talk
-            </span>
-            <span className="w-6 h-[2px] bg-[#A21246]" aria-hidden="true" />
-          </div>
-
           {/* Heading (Exact Client Copy) */}
           <h2 className="font-serif text-[34px] sm:text-[46px] lg:text-[54px] leading-[1.12] tracking-[-0.02em] font-normal text-[#04315D] mb-5">
             Can Education Help Young People <br className="hidden sm:inline" />
@@ -214,7 +182,7 @@ export default function FutureActionSection() {
         </div>
 
         {/* ============================================================== */}
-        {/* NEW DESIGN: 3 VIBRANT AUDIENCE CARDS WITH VECTOR ILLUSTRATIONS */}
+        {/* 3 PARTNERSHIP CARDS WITH WATERCOLOR & INK ILLUSTRATIONS        */}
         {/* ============================================================== */}
         <div className="relative mx-auto grid max-w-[1140px] grid-cols-1 items-stretch gap-5 sm:gap-6 min-[900px]:grid-cols-3 mb-12 sm:mb-16">
           {CARDS.map(
@@ -223,47 +191,34 @@ export default function FutureActionSection() {
               audience,
               audienceSize,
               tagline,
-              icons,
               badge,
               rows,
-              Illustration,
-              illustrationMinH,
+              illustrationImage,
               cta,
               theme,
             }) => (
               <article
                 key={id}
                 onClick={() => handleOpenModal(cta.modalAudience)}
-                className={`group relative flex flex-col overflow-hidden rounded-[26px] p-[22px] sm:p-[26px] transition-transform duration-[400ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:-translate-y-2 min-[900px]:min-h-[530px] cursor-pointer ${theme.card}`}
+                className={`group relative flex flex-col overflow-hidden rounded-[26px] p-[22px] sm:p-[26px] transition-transform duration-[400ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:-translate-y-2 min-[900px]:min-h-[500px] cursor-pointer ${theme.card}`}
               >
-                {/* icon tiles (+ optional badge) */}
-                <div className="relative flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    {icons.map(({ Icon, tile }, i) => (
-                      <div
-                        key={i}
-                        className={`flex h-11 w-11 items-center justify-center rounded-[14px] ${tile}`}
-                      >
-                        <Icon className="h-5.5 w-5.5 text-white" />
-                      </div>
-                    ))}
-                  </div>
-                  {badge && (
-                    <span className="rounded-full bg-[linear-gradient(100deg,#B20F47,#E0457F)] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+                {badge && (
+                  <div className="relative flex justify-end mb-2">
+                    <span className="rounded-full bg-[linear-gradient(100deg,#B20F47,#E0457F)] px-3 py-1 font-mono text-xs font-bold uppercase tracking-[0.14em] text-white">
                       {badge}
                     </span>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 {/* big audience title */}
                 <h3
-                  className={`relative mt-4 self-start font-display font-extrabold leading-[1.1] tracking-[-0.02em] ${audienceSize} ${theme.title}`}
+                  className={`relative self-start font-display font-extrabold leading-[1.1] tracking-[-0.02em] ${audienceSize} ${theme.title}`}
                 >
                   {audience}
                 </h3>
 
                 {tagline && (
-                  <p className="relative mt-2 font-display text-[18px] sm:text-[20px] font-bold leading-[1.25] tracking-[-0.01em] text-[#0B2A4A]">
+                  <p className="relative mt-2.5 font-display text-[17px] sm:text-[18.5px] font-bold leading-[1.3] tracking-[-0.01em] text-[#0B2A4A]">
                     {tagline.lead}
                     <span>
                       {tagline.highlight}
@@ -272,35 +227,41 @@ export default function FutureActionSection() {
                 )}
 
                 {rows && (
-                  <div className="relative mt-3.5 flex flex-col gap-2.5">
+                  <div className="relative mt-3.5 divide-y divide-[#E8E2D7] border-t border-[#E8E2D7]">
                     {rows.map((row) => (
-                      <div
-                        key={row.label}
-                        className={`rounded-[16px] border bg-white/85 px-3.5 py-2.5 ${row.boxClass}`}
-                      >
+                      <div key={row.label} className="py-2.5">
                         <p
-                          className={`font-mono text-[10px] font-bold uppercase tracking-[0.14em] ${row.labelClass}`}
+                          className={`font-mono text-xs font-bold uppercase tracking-[0.14em] ${row.labelClass}`}
                         >
                           {row.label}
                         </p>
                         <p className="mt-1 font-display text-[15px] sm:text-[16px] font-extrabold leading-[1.25] text-[#0B2A4A]">
                           {row.text}
                         </p>
+                        {row.description && (
+                          <p className="mt-1 text-[12.5px] sm:text-[13px] font-normal leading-snug text-[#556987]">
+                            {row.description}
+                          </p>
+                        )}
                       </div>
                     ))}
                   </div>
                 )}
 
-                {/* illustration (bleeds to the card edges) */}
-                <div
-                  className={`-mx-[22px] sm:-mx-[26px] mb-3 mt-1 flex flex-1 items-end ${illustrationMinH}`}
-                >
-                  <Illustration className="block h-auto w-full transition-transform duration-[600ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:-translate-y-1 group-hover:scale-105" />
+                {/* Watercolor & Ink Illustration */}
+                <div className="relative w-full aspect-[16/10] mt-4 mb-4 rounded-2xl overflow-hidden bg-white flex-1 min-h-[150px]">
+                  <Image
+                    src={illustrationImage}
+                    alt={audience}
+                    fill
+                    sizes="(max-width: 900px) 90vw, 360px"
+                    className="object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-105"
+                  />
                 </div>
 
-                {/* CTA with moving white light shimmer */}
+                {/* Clean Still CTA Button */}
                 <div
-                  className={`shimmer-btn group/cta relative flex items-center justify-between overflow-hidden rounded-full py-2.5 pl-4 sm:pl-5 pr-2 sm:pr-2.5 text-[13.5px] sm:text-[14px] font-bold text-white no-underline shadow-md ${theme.cta}`}
+                  className={`group/cta relative flex items-center justify-between overflow-hidden rounded-full py-2.5 pl-4 sm:pl-5 pr-2 sm:pr-2.5 text-[13.5px] sm:text-[14px] font-bold text-white no-underline shadow-md ${theme.cta}`}
                 >
                   <span className="relative z-10 whitespace-nowrap truncate">{cta.label}</span>
                   <span className="relative z-10 flex h-[30px] w-[30px] sm:h-[32px] sm:w-[32px] items-center justify-center rounded-full bg-white transition-transform group-hover/cta:translate-x-1 shrink-0 ml-2">
@@ -316,7 +277,7 @@ export default function FutureActionSection() {
         {/* CENTRAL CONVICTION QUOTE (Exact Client Copy)                   */}
         {/* ============================================================== */}
         <div className="relative rounded-2xl bg-white border border-[#E8E2D7] p-6 sm:p-8 text-center max-w-4xl mx-auto shadow-sm mt-10 sm:mt-12">
-          <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#A21246] font-bold mb-2.5">
+          <div className="text-xs font-mono uppercase tracking-[0.18em] text-[#A21246] font-bold mb-2.5">
             The Central Conviction
           </div>
 
@@ -354,7 +315,7 @@ export default function FutureActionSection() {
             {!isSubmitted ? (
               <>
                 <div className="mb-6 pr-8">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#A21246] font-bold block mb-1">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#A21246] font-bold block mb-1">
                     {modalAudience}
                   </span>
                   <h3 className="font-serif text-[24px] sm:text-[28px] font-bold text-[#04315D] leading-tight mb-2">
@@ -460,9 +421,9 @@ export default function FutureActionSection() {
                 <div className="w-16 h-16 rounded-xl bg-[#107C68]/10 text-[#107C68] flex items-center justify-center mx-auto mb-4 border border-[#107C68]/20">
                   <span className="text-2xl font-bold">✓</span>
                 </div>
-                <h4 className="font-serif text-[24px] font-bold text-[#04315D] mb-2">
+                <h3 className="font-serif text-[24px] font-bold text-[#04315D] mb-2">
                   Message Sent
-                </h4>
+                </h3>
                 <p className="text-sm text-[#475569] max-w-xs mx-auto mb-6">
                   Thank you for reaching out. An Ignis partner lead will connect with you within 24–48 hours to explore collaboration.
                 </p>

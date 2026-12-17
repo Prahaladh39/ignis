@@ -5,6 +5,7 @@ export default function Footer() {
   const pages = [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about" },
+    { name: "Our Team", href: "/team" },
     { name: "For Schools", href: "/for-schools" },
     { name: "Impact", href: "/impact" },
     { name: "CSR Support", href: "/csr-support" },

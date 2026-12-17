@@ -3,7 +3,9 @@ import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import IgnisInMediaMarquee from "@/components/IgnisInMediaMarquee";
-import SchoolSectionBackdrop from "@/components/SchoolSectionBackdrop";
+import TeacherTrainingSection from "@/components/TeacherTrainingSection";
+import ProgrammeSummaryCard, { ProgrammeCardItem } from "@/components/ProgrammeSummaryCard";
+import { getForSchoolsPageData } from "@/sanity/lib/queries";
 
 export const metadata: Metadata = {
   title: "For Schools | English and Life Skills Lab (ELSL) | Ignis Careers",
@@ -11,65 +13,101 @@ export const metadata: Metadata = {
     "Partner with Ignis to build a stronger learning culture in your school: English and Life Skills Lab (ELSL), STEM Labs, and Ignis Career Awareness Program.",
 };
 
-export default function ForSchoolsPage() {
+export default async function ForSchoolsPage() {
+  const schoolData = await getForSchoolsPageData();
+
+  const elslHeading = schoolData?.elslHeading || "English and Life Skills Lab (ELSL)";
+  const elslParagraph1 =
+    schoolData?.elslParagraph1 ||
+    "This is Ignis Careers' flagship product. It is a comprehensive school partnership aimed at imparting English and Life Skills to students and creating a culture of joyful learning in schools.";
+  const elslParagraph2 =
+    schoolData?.elslParagraph2 ||
+    "The integrated Life Skills component covers Problem Solving, Decision Making, Creative Thinking, Critical Thinking, Self Awareness, Empathy, Interpersonal Relationship, Good Communication, and Emotional Balance, as recommended by WHO and UNICEF.";
+
+  const stemHeading = schoolData?.stemHeading || "STEM Labs";
+  const stemDescription =
+    schoolData?.stemDescription ||
+    "Ignis Careers has set up 25 STEM Labs in rural schools to give them access to experiential science and maths learning.";
+
+  const careerHeading = schoolData?.careerHeading || "Ignis Career Awareness Programme";
+  const careerDescription =
+    schoolData?.careerDescription ||
+    "Career choices are often limited by the lack of exposure to opportunities. The Ignis Career Awareness Programme addresses this by providing children with an understanding of career pathways.";
+
+  const schoolProgrammes: ProgrammeCardItem[] = [
+    {
+      id: "elsl",
+      title: "English & Life Skills Lab (Grades 1–10)",
+      summary: "Communication, confidence and life skills.",
+      image: "/images/illustrations/programmes/school-elsl-v2.jpg",
+      href: "#elsl",
+      linkLabel: "Explore ELSL",
+      accentColor: "#A21246",
+    },
+    {
+      id: "stem-labs",
+      title: "STEM Labs",
+      summary: "Hands-on science, inquiry and problem-solving.",
+      image: "/images/illustrations/programmes/school-stem-v2.jpg",
+      href: "#stem-labs",
+      linkLabel: "Explore STEM",
+      accentColor: "#04315D",
+    },
+    {
+      id: "career-awareness",
+      title: "Career Awareness Programme (Grades 8–12)",
+      summary: "Career exploration and future readiness.",
+      image: "/images/illustrations/programmes/school-careers-v3.jpg",
+      href: "#career-awareness",
+      linkLabel: "Explore Career Programme",
+      accentColor: "#A21246",
+    },
+    {
+      id: "teacher-development",
+      title: "Teacher Development",
+      summary: "Participatory teaching and teacher capacity building.",
+      image: "/images/illustrations/programmes/csr-teachers-v3.jpg",
+      href: "#teacher-development",
+      linkLabel: "Explore Teacher Training",
+      accentColor: "#04315D",
+    },
+  ];
   return (
     <main className="min-h-screen bg-[#F8F5EF] flex flex-col justify-between">
       {/* Header Navigation */}
       <Navbar />
 
       {/* ============================================================== */}
-      {/* TOP POINTY NAVIGATION BAR: EXACT 3 FLOATING BUTTONS (MATCHING CSR SUPPORT) */}
+      {/* TOP SERVICE CARDS: REPLACING MAROON BUTTONS WITH UNIFORM CARDS */}
       {/* ============================================================== */}
-      <section className="sticky top-[72px] sm:top-[80px] z-30 w-full bg-white/95 backdrop-blur-md border-b border-[#E8E2D7] py-3 sm:py-4 shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8">
-          <nav
-            aria-label="School Programme Navigation"
-            className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5 lg:gap-4 max-w-4xl mx-auto w-full items-stretch"
-          >
-            <a
-              href="#elsl"
-              className="group flex items-center justify-center text-center p-2 sm:p-2.5 lg:p-3 rounded-xl sm:rounded-2xl bg-[#A21246] hover:bg-[#860C38] text-white border border-[#A21246]/30 transition-all duration-300 shadow-[0_6px_16px_rgba(162,18,70,0.28)] hover:shadow-[0_10px_24px_rgba(162,18,70,0.45)] hover:-translate-y-1 active:translate-y-0 min-h-[48px] sm:min-h-[58px]"
-            >
-              <span className="text-[12px] sm:text-[13.5px] font-semibold leading-tight">
-                English and Life Skills Lab (ELSL)
-              </span>
-            </a>
+      <section className="py-8 sm:py-10 bg-[#FAF8F5] border-b border-[#E8E2D7]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="text-center max-w-2xl mx-auto mb-7">
+            <span className="text-xs font-bold tracking-[0.16em] uppercase text-[#A21246] block mb-1.5">
+              School Partnerships
+            </span>
+            <h1 className="font-serif text-[28px] sm:text-[36px] lg:text-[42px] text-[#04315D] font-normal tracking-tight leading-tight">
+              Services &amp; Programmes for Schools
+            </h1>
+          </div>
 
-            <a
-              href="#stem-labs"
-              className="group flex items-center justify-center text-center p-2 sm:p-2.5 lg:p-3 rounded-xl sm:rounded-2xl bg-[#A21246] hover:bg-[#860C38] text-white border border-[#A21246]/30 transition-all duration-300 shadow-[0_6px_16px_rgba(162,18,70,0.28)] hover:shadow-[0_10px_24px_rgba(162,18,70,0.45)] hover:-translate-y-1 active:translate-y-0 min-h-[48px] sm:min-h-[58px]"
-            >
-              <span className="text-[12px] sm:text-[13.5px] font-semibold leading-tight">
-                STEM Labs
-              </span>
-            </a>
-
-            <a
-              href="#career-awareness"
-              className="group flex items-center justify-center text-center p-2 sm:p-2.5 lg:p-3 rounded-xl sm:rounded-2xl bg-[#A21246] hover:bg-[#860C38] text-white border border-[#A21246]/30 transition-all duration-300 shadow-[0_6px_16px_rgba(162,18,70,0.28)] hover:shadow-[0_10px_24px_rgba(162,18,70,0.45)] hover:-translate-y-1 active:translate-y-0 min-h-[48px] sm:min-h-[58px]"
-            >
-              <span className="text-[12px] sm:text-[13.5px] font-semibold leading-tight">
-                Ignis Career Awareness Program
-              </span>
-            </a>
-          </nav>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
+            {schoolProgrammes.map((item) => (
+              <ProgrammeSummaryCard key={item.id} item={item} />
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ============================================================== */}
-      {/* SECTION: IGNIS IN MEDIA (MARQUEE SCROLLER)                     */}
-      {/* ============================================================== */}
-      <IgnisInMediaMarquee className="!pb-3 sm:!pb-5 !border-b-0" />
-
-      {/* ============================================================== */}
       {/* SECTION: ENGLISH AND LIFE SKILLS LAB (ELSL)                    */}
       {/* ============================================================== */}
-      <SchoolSectionBackdrop id="elsl" variant="elsl">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-4 sm:pt-6 lg:pt-8 pb-6 sm:pb-8 lg:pb-10">
+      <section id="elsl" className="scroll-mt-24 bg-white border-b border-[#E8E2D7]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 sm:pt-10 pb-8 sm:pb-12">
           {/* Centered Heading: Matched with Impact Page typography */}
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
             <h2 className="font-serif text-[26px] sm:text-[34px] lg:text-[40px] text-[#04315D] font-normal tracking-tight leading-[1.15]">
-              English and Life Skills Lab (ELSL)
+              {elslHeading}
             </h2>
 
             {/* Editorial Diamond Divider */}
@@ -83,14 +121,9 @@ export default function ForSchoolsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content Column */}
             <div className="lg:col-span-7 flex flex-col justify-center">
-              <div className="space-y-3 text-sm sm:text-[14.5px] lg:text-[15px] text-[#556987] leading-relaxed font-normal">
-                <p>
-                  This is Ignis Careers&apos; flagship product. It is a comprehensive school partnership aimed at imparting English and Life Skills to students and creating a culture of joyful learning in schools. The integrated Life Skills component covers <strong className="text-[#04315D] font-semibold">Problem Solving, Decision Making, Creative Thinking, Critical Thinking, Self Awareness, Empathy, Interpersonal Relationship, Good Communication, and Emotional Balance</strong>, as recommended by WHO and UNICEF.
-                </p>
-
-                <p>
-                  The English language component focuses on actual language use, eschewing theoretical, rules-based instruction for a participatory application based approach to language learning. Students are encouraged to speak, make mistakes and learn from their mistakes to build confidence.
-                </p>
+              <div className="space-y-3 text-base text-[#475569] leading-relaxed font-normal max-w-[72ch]">
+                <p>{elslParagraph1}</p>
+                <p>{elslParagraph2}</p>
               </div>
             </div>
 
@@ -112,12 +145,12 @@ export default function ForSchoolsPage() {
           {/* Centered Continuation Text & Videos */}
           <div className="mt-4 sm:mt-6 lg:mt-8">
             {/* Centered Descriptive Text */}
-            <div className="text-center max-w-3xl mx-auto space-y-2 mb-6 sm:mb-8">
-              <p className="text-[13px] sm:text-[14px] text-[#556987] leading-relaxed font-normal">
+            <div className="text-center max-w-[72ch] mx-auto space-y-2 mb-6 sm:mb-8">
+              <p className="text-base text-[#475569] leading-relaxed font-normal">
                 The year-long support programme includes 42 hours of teacher training and curriculum orientation. The training focuses on helping teachers adopt a participatory, learner-centred approach to education that focuses on understanding and internalising concepts than memory.
               </p>
-              <p className="text-[13px] sm:text-[14px] text-[#556987] leading-relaxed font-normal">
-                ELSL comprises 8 levels of a level appropriate and culturally relevant curriculum for Class 2 to Class 10. The carefully created lessons and activities
+              <p className="text-base text-[#475569] leading-relaxed font-normal">
+                ELSL comprises 8 levels of an age-appropriate and culturally relevant curriculum for Classes 2 to 10. The carefully created lessons and activities build everyday English fluency, critical thinking and confidence.
               </p>
             </div>
 
@@ -147,17 +180,17 @@ export default function ForSchoolsPage() {
             </div>
           </div>
         </div>
-      </SchoolSectionBackdrop>
+      </section>
 
       {/* ============================================================== */}
       {/* SECTION: STEM LABS                                             */}
       {/* ============================================================== */}
-      <SchoolSectionBackdrop id="stem-labs" variant="stem">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-4 sm:pt-6 lg:pt-8 pb-6 sm:pb-8 lg:pb-10">
+      <section id="stem-labs" className="scroll-mt-24 bg-[#FAF8F5] border-b border-[#E8E2D7]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 sm:pt-10 pb-8 sm:pb-12">
           {/* Centered Heading: Matched with Impact Page typography */}
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
             <h2 className="font-serif text-[26px] sm:text-[34px] lg:text-[40px] text-[#04315D] font-normal tracking-tight leading-[1.15]">
-              STEM Labs
+              {stemHeading}
             </h2>
 
             {/* Editorial Diamond Divider */}
@@ -171,44 +204,43 @@ export default function ForSchoolsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Content Column */}
             <div className="lg:col-span-7 flex flex-col justify-center">
-              <div className="space-y-3 text-sm sm:text-[14.5px] lg:text-[15px] text-[#556987] leading-relaxed font-normal">
+              <div className="space-y-3 text-base text-[#475569] leading-relaxed font-normal max-w-[72ch]">
                 <p>
-                  An outcome of the post-COVID 19 milieu is the realisation that the future of education lies in a hybrid model that complements classroom learning with purposeful online engagements. Ignis has developed a STEM curriculum for students from class 6 to class 10 that prioritizes cognitive development over memorization.
+                  Ignis combines classroom learning with purposeful digital engagement. Ignis has developed a STEM curriculum for children from Classes 6 to 10 that prioritises cognitive development over memorisation.
                 </p>
 
                 <p>
-                  The activity-based curriculum encourages students to internalize the basic concepts and to derive understanding through experiment and observation. The program encourages critical enquiry and discovery through participatory projects and also complementary AV aids.
+                  The activity-based curriculum encourages children to internalise basic concepts and derive understanding through experiment and observation. The programme encourages critical enquiry and discovery through participatory projects and complementary audio-visual aids.
                 </p>
               </div>
             </div>
 
             {/* Right Image Column */}
             <div className="lg:col-span-5 flex items-center justify-center">
-              <div className="w-full relative rounded-2xl sm:rounded-3xl border border-[#E8E2D7] bg-white/95 backdrop-blur-sm p-2 sm:p-2.5 shadow-xl shadow-[#04315D]/6 transition-all duration-300 hover:shadow-2xl hover:border-[#0D5C4D]/40 overflow-hidden">
-                <div className="relative aspect-[1040/615] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#07223F]">
-                  <Image
-                    src="/images/labs.jpg"
-                    alt="Ignis STEM Labs Classroom Engagement with AV Aids"
-                    fill
-                    className="object-cover transition-transform duration-500 hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 45vw"
-                  />
-                </div>
+              <div className="w-full relative rounded-2xl sm:rounded-3xl border border-[#E8E2D7] bg-white p-2 sm:p-2.5 shadow-sm overflow-hidden">
+                <Image
+                  src="/images/illustrations/programmes/school-stem-v2.jpg"
+                  alt="Watercolor illustration of Ignis STEM Labs classroom engagement"
+                  width={840}
+                  height={630}
+                  className="w-full h-auto rounded-xl sm:rounded-2xl transition-transform duration-500 hover:scale-[1.02]"
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                />
               </div>
             </div>
           </div>
         </div>
-      </SchoolSectionBackdrop>
+      </section>
 
       {/* ============================================================== */}
       {/* SECTION: IGNIS CAREER AWARENESS PROGRAM                        */}
       {/* ============================================================== */}
-      <SchoolSectionBackdrop id="career-awareness" variant="careers">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-4 sm:pt-6 lg:pt-8 pb-10 sm:pb-14 lg:pb-18">
+      <section id="career-awareness" className="scroll-mt-24 bg-white border-b border-[#E8E2D7]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-8 sm:pt-10 pb-10 sm:pb-14">
           {/* Centered Heading: Matched with Impact Page typography */}
           <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
             <h2 className="font-serif text-[26px] sm:text-[34px] lg:text-[40px] text-[#04315D] font-normal tracking-tight leading-[1.15]">
-              Ignis Career Awareness Program
+              {careerHeading}
             </h2>
 
             {/* Editorial Diamond Divider */}
@@ -222,34 +254,45 @@ export default function ForSchoolsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Image Column */}
             <div className="lg:col-span-5 flex items-center justify-center">
-              <div className="w-full relative rounded-2xl sm:rounded-3xl border border-[#E8E2D7] bg-white/95 backdrop-blur-sm p-2 sm:p-2.5 shadow-xl shadow-[#04315D]/6 transition-all duration-300 hover:shadow-2xl hover:border-[#B45309]/40 overflow-hidden">
-                <div className="relative aspect-[1280/820] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#07223F]">
-                  <Image
-                    src="/images/Picture1.jpg"
-                    alt="Students showcasing career aspiration charts in Ignis Career Awareness Program"
-                    fill
-                    className="object-cover transition-transform duration-500 hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 45vw"
-                  />
-                </div>
+              <div className="w-full relative rounded-2xl sm:rounded-3xl border border-[#E8E2D7] bg-white p-2 sm:p-2.5 shadow-sm overflow-hidden">
+                <Image
+                  src="/images/illustrations/programmes/school-careers-v3.jpg"
+                  alt="Watercolor illustration of students presenting career awareness projects"
+                  width={840}
+                  height={630}
+                  className="w-full h-auto rounded-xl sm:rounded-2xl transition-transform duration-500 hover:scale-[1.02]"
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                />
               </div>
             </div>
 
             {/* Right Content Column */}
             <div className="lg:col-span-7 flex flex-col justify-center">
-              <div className="space-y-3 text-sm sm:text-[14.5px] lg:text-[15px] text-[#556987] leading-relaxed font-normal">
+              <div className="space-y-3 text-base text-[#475569] leading-relaxed font-normal max-w-[72ch]">
                 <p>
-                  The career awareness program is part of our commitment towards a holistic approach to education. Students from vulnerable communities, mostly first-generation learners, are often at a loss about the career choices available, and the steps required to achieve their career goals.
+                  The career awareness programme is part of our commitment towards a holistic approach to education. Children from vulnerable communities, mostly first-generation learners, are often at a loss about the career choices available and the steps required to achieve their career goals.
                 </p>
 
                 <p>
-                  Ignis’ offers a range of customised programs ranging from a one-day introductory engagement to a comprehensive month-long program that focuses on guiding the beneficiaries through a path of self-discovery of their interests, talents, and their intellectual and emotional quotients to narrow down their career options. The program also guides them on seeking and availing scholarships and other government aids. The more comprehensive engagement also involves a parent counselling session to help parents understand their child’s interests and achievements and provide them with the right encouragement.
+                  Ignis offers a range of customised programmes ranging from a one-day introductory engagement to a comprehensive month-long programme that focuses on guiding children through a path of self-discovery of their interests, talents, and intellectual and emotional quotients to narrow down their career options. The programme also guides them on seeking and availing scholarships and other government aids, and includes a parent counselling session.
                 </p>
               </div>
             </div>
           </div>
         </div>
-      </SchoolSectionBackdrop>
+      </section>
+
+      {/* ============================================================== */}
+      {/* SECTION: TEACHER DEVELOPMENT                                   */}
+      {/* ============================================================== */}
+      <div id="teacher-development" className="scroll-mt-24 bg-[#FAF8F5]">
+        <TeacherTrainingSection />
+      </div>
+
+      {/* ============================================================== */}
+      {/* SECTION: IGNIS IN MEDIA (Moved to end of page)                 */}
+      {/* ============================================================== */}
+      <IgnisInMediaMarquee />
 
       {/* Footer */}
       <Footer />

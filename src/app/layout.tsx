@@ -4,7 +4,6 @@ import "./globals.css";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["700", "800"],
   variable: "--font-fraunces",
   display: "swap",
 });
@@ -25,7 +24,6 @@ const jakarta = Plus_Jakarta_Sans({
 
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["500", "700"],
   variable: "--font-jetbrains",
   display: "swap",
 });
@@ -39,7 +37,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Ignis Careers | Learning that gives young people the confidence to act",
   description:
-    "Ignis integrates Life Skills with English, Science and Maths to help young learners build knowledge, confidence and agency to make decisions, solve problems, communicate and participate in the world around them.",
+    "Ignis integrates Life Skills into everyday learning to help young people build knowledge, confidence and agency to make decisions, solve problems, communicate and participate in the world around them.",
 };
 
 import BackToTop from "@/components/BackToTop";

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import IndiaVectorMap from "./IndiaVectorMap";
-import { Users, Handshake, GraduationCap } from "lucide-react";
 
 interface CounterProps {
   target: number;
@@ -10,54 +10,10 @@ interface CounterProps {
   duration?: number;
 }
 
-function StatCounter({ target, suffix = "", duration = 2000 }: CounterProps) {
-  const [count, setCount] = useState(0);
-  const elementRef = useRef<HTMLSpanElement>(null);
-  const hasAnimated = useRef(false);
-
-  useEffect(() => {
-    const el = elementRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const [entry] = entries;
-        if (entry.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true;
-          const startTime = performance.now();
-
-          const animate = (currentTime: number) => {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            // Ease-out exponential curve: fast climb, smooth landing
-            const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-            const nextValue = Math.floor(easeProgress * target);
-
-            setCount(nextValue);
-
-            if (progress < 1) {
-              requestAnimationFrame(animate);
-            } else {
-              setCount(target);
-            }
-          };
-
-          requestAnimationFrame(animate);
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(el);
-
-    return () => {
-      observer.disconnect();
-    };
-  }, [target, duration]);
-
+function StatCounter({ target, suffix = "" }: CounterProps) {
   return (
-    <span ref={elementRef} className="inline-flex items-baseline">
-      <span className="tabular-nums">{count.toLocaleString()}</span>
+    <span className="inline-flex items-baseline">
+      <span className="tabular-nums">{target.toLocaleString()}</span>
       {suffix && <span>{suffix}</span>}
     </span>
   );
@@ -68,40 +24,31 @@ export default function MetricsSection() {
 
   const proofPoints = [
     {
-      value: 404000,
+      value: 604000,
       suffix: "+",
-      label: "Learners reached directly",
-      sublabel: "In-classroom programmes",
-      tag: "Direct Reach",
-      icon: Users,
-      iconColor: "text-[#A21246]",
-      iconBg: "bg-[#A21246]/10",
-      iconBorder: "border-[#A21246]/20",
+      label: "Children reached across India",
+      sublabel: "404,000+ direct & ~200,000 via partners",
+      tag: "Children Reached",
+      illustration: "/images/illustrations/home/metric-direct.jpg",
       accentBar: "bg-[#A21246]",
     },
     {
-      value: 200000,
+      value: 1500,
       suffix: "+",
-      label: "Additional learners reached through partners",
-      sublabel: "NGOs & CSR scaling",
-      tag: "Partnerships",
-      icon: Handshake,
-      iconColor: "text-[#107C68]",
-      iconBg: "bg-[#107C68]/10",
-      iconBorder: "border-[#107C68]/20",
+      label: "Partner schools & organisations",
+      sublabel: "NGOs, CSR foundations & school systems",
+      tag: "Partners",
+      illustration: "/images/illustrations/home/metric-partners.jpg",
       accentBar: "bg-[#107C68]",
     },
     {
-      value: 4000,
+      value: 12000,
       suffix: "+",
-      label: "Young graduates & professionals trained",
-      sublabel: "Employability & communication",
-      tag: "Capacity",
-      icon: GraduationCap,
-      iconColor: "text-[#DA8216]",
-      iconBg: "bg-[#DA8216]/10",
-      iconBorder: "border-[#DA8216]/20",
-      accentBar: "bg-[#DA8216]",
+      label: "Educators & teachers trained",
+      sublabel: "Participatory classroom facilitation",
+      tag: "Educators",
+      illustration: "/images/illustrations/home/metric-capacity.jpg",
+      accentBar: "bg-[#04315D]",
     },
   ];
 
@@ -115,15 +62,8 @@ export default function MetricsSection() {
           
           {/* Left Column: Heading directly above cards + 3 Metric Cards (7 cols) */}
           <div className="lg:col-span-7 w-full flex flex-col">
-            {/* Title directly on top of the first card / cards row */}
+            {/* Title directly on top of the cards row */}
             <div className="mb-3.5 sm:mb-4">
-              <div className="flex items-center gap-2.5 mb-1.5">
-                <span className="w-8 h-[3px] bg-[#A21246] rounded-full" aria-hidden="true" />
-                <span className="text-[11px] sm:text-[12px] font-bold tracking-[0.16em] uppercase text-[#A21246]">
-                  Our Journey
-                </span>
-              </div>
-
               <h2 className="font-serif text-[26px] sm:text-[32px] lg:text-[36px] leading-[1.12] tracking-[-0.02em] text-[#04315D] font-normal">
                 Proven Impact Across Classrooms
               </h2>
@@ -131,31 +71,36 @@ export default function MetricsSection() {
 
             {/* 3 Metric Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-4.5">
-            {proofPoints.map((point, index) => {
-              const IconComponent = point.icon;
-              return (
+            {proofPoints.map((point, index) => (
                 <div
                   key={index}
                   className="bg-[#FAF8F5] border border-[#E8E2D7] rounded-2xl p-5 sm:p-5.5 flex flex-col justify-between shadow-2xs hover:shadow-md hover:border-[#A21246]/40 transition-all duration-200 group"
                 >
                   <div>
-                    {/* Top row: Icon badge + Tag */}
-                    <div className="flex items-center justify-between mb-4">
-                      <div className={`w-9 h-9 rounded-xl ${point.iconBg} ${point.iconBorder} border flex items-center justify-center ${point.iconColor} group-hover:scale-105 transition-transform`}>
-                        <IconComponent className="w-4.5 h-4.5" />
-                      </div>
-                      <span className="text-[10.5px] font-mono uppercase tracking-wider font-semibold text-[#64748B] bg-white px-2 py-0.5 rounded-full border border-[#E8E2D7]">
+                    {/* Top row: Tag + Spot Watercolor Illustration */}
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-xs font-mono uppercase tracking-wider font-semibold text-[#64748B] bg-white px-2.5 py-0.5 rounded-full border border-[#E8E2D7]">
                         {point.tag}
                       </span>
                     </div>
 
+                    <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-3.5 bg-[#FAF8F5]">
+                      <Image
+                        src={point.illustration}
+                        alt={point.label}
+                        fill
+                        sizes="(max-width: 640px) 90vw, 240px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+
                     {/* Animated Number */}
-                    <div className="font-serif text-[30px] sm:text-[34px] lg:text-[38px] font-bold text-[#04315D] tracking-tight leading-none mb-2.5">
+                    <div className="font-serif text-[36px] sm:text-[34px] lg:text-[38px] font-bold text-[#04315D] tracking-tight leading-none mb-2.5">
                       <StatCounter target={point.value} suffix={point.suffix} />
                     </div>
 
                     {/* Metric Label */}
-                    <div className="text-[14px] sm:text-[14.5px] font-semibold text-[#04315D] leading-snug mb-3">
+                    <div className="text-base font-semibold text-[#04315D] leading-snug mb-3">
                       {point.label}
                     </div>
                   </div>
@@ -171,8 +116,7 @@ export default function MetricsSection() {
                     </div>
                   </div>
                 </div>
-              );
-            })}
+            ))}
             </div>
           </div>
 

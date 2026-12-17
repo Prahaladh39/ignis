@@ -21,15 +21,6 @@ export default function NewsletterSection() {
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-16">
         <div className="max-w-3xl mx-auto text-center">
-          {/* Eyebrow */}
-          <div className="flex items-center justify-center gap-2.5 mb-3.5">
-            <span className="w-6 h-[2px] bg-[#A21246]" aria-hidden="true" />
-            <span className="text-[12px] sm:text-[13px] font-bold tracking-[0.16em] uppercase text-[#A21246]">
-              Stay Informed
-            </span>
-            <span className="w-6 h-[2px] bg-[#A21246]" aria-hidden="true" />
-          </div>
-
           {/* Heading */}
           <h2 className="font-serif text-[30px] sm:text-[40px] lg:text-[46px] leading-[1.15] tracking-[-0.02em] text-[#04315D] font-normal mb-4">
             Subscribe To Our Newsletter

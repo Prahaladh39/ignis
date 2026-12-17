@@ -178,14 +178,22 @@ export default async function ProgrammeDetailPage({ params }: PageProps) {
           <div className="max-w-[1440px] mx-auto px-4 sm:px-10 lg:px-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               <div className="lg:col-span-5">
-                <span className="text-xs font-mono uppercase tracking-widest text-[#A21246] font-bold block mb-2">
-                  Field Practice
-                </span>
-                <h2 className="font-serif text-[30px] sm:text-[38px] text-[#04315D] leading-tight font-normal mb-6">
-                  What Learners Actually Do
-                </h2>
+                {programme.slug !== "learning-systems" && (
+                  <>
+                    <span className="text-xs font-mono uppercase tracking-widest text-[#A21246] font-bold block mb-2">
+                      Field Practice
+                    </span>
+                    <h2 className="font-serif text-[30px] sm:text-[38px] text-[#04315D] leading-tight font-normal mb-6">
+                      What Ignis Actually Does
+                    </h2>
+                  </>
+                )}
                 <p className="text-[15px] sm:text-[16px] text-[#475569] leading-relaxed mb-6">
-                  Ignis replaces passive memorization with active inquiry. In every classroom, learning connects directly to community problems, peer collaboration, and genuine student autonomy.
+                  {programme.slug === "learning-systems"
+                    ? "Ignis transforms how learning is designed, facilitated and experienced. By connecting classroom practice with real-world challenges and collaborative enquiry, Ignis helps education systems move beyond rote memorisation towards meaningful, contextual and sustainable learning."
+                    : programme.slug === "teacher-development"
+                    ? "Ignis enables teachers to engage students in a meaningful, inquiry-driven learning experience that fosters curiosity."
+                    : "Learners evolve into curious investigators and critical thinkers who question, experiment, analyse and solve real-world problems."}
                 </p>
 
                 {/* Target Agency Outcome Highlight Card */}
