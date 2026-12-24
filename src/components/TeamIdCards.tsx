@@ -103,14 +103,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
     image: "/images/team/hari_prasad.jpg",
   },
   {
-    id: "arundhathy-g-j",
-    name: "Arundhathy G J",
-    role: "English & Life Skills – Trainer",
-    accentGradient: "from-[#0D7A66] to-[#35B79A]",
-    image: "/images/team/arundhathy.jpg",
-    linkedin: "https://www.linkedin.com/in/arundhathy-g-j-978526301/",
-  },
-  {
     id: "rushdhamol-r-s",
     name: "Rushdhamol R S",
     role: "English & Life Skills – Trainer",

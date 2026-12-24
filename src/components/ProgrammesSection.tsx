@@ -5,19 +5,19 @@ import { PROGRAMMES_DATA } from "@/data/programmes";
 
 const PROG_META: Record<string, { image: string; oneLiner: string }> = {
   "life-skills-english": {
-    image: "/images/illustrations/home/prog-english.jpg",
+    image: "/images/illustrations/programmes/school-elsl-v2.jpg",
     oneLiner: "Contextual English & everyday life skills for school learners.",
   },
   "life-skills-science-maths": {
-    image: "/images/illustrations/home/prog-stem-v3.jpg",
+    image: "/images/illustrations/programmes/school-stem-v2.jpg",
     oneLiner: "Hands-on inquiry, observation & problem-solving for students.",
   },
   "teacher-development": {
-    image: "/images/illustrations/home/prog-teachers.jpg",
+    image: "/images/illustrations/programmes/csr-teachers-v3.jpg",
     oneLiner: "Ongoing classroom coaching & pedagogy support for educators.",
   },
   "learning-systems": {
-    image: "/images/illustrations/home/prog-systems.jpg",
+    image: "/images/illustrations/programmes/csr-research-v3.jpg",
     oneLiner: "Locally grounded curricula & tools for NGOs and school systems.",
   },
 };
